@@ -52,9 +52,13 @@ K_FECHAMENTO = 5                    # kernel do fechamento (fecha falhas do trac
 
 FRAG_AREA_MIN_REL = 0.00002         # abaixo disso e ruido (nem tenta juntar)
 AREA_MIN_REL = 0.00008              # area minima do componente final
-ALTURA_MIN_REL = 0.03               # altura minima (fracao da altura da ROI)
+ALTURA_MIN_REL = 0.008              # altura minima (fracao da LARGURA da ROI, ~10 px com ROI de 1280)
 RAZAO_MAX = 2.0                     # largura/altura maximas (so digitos)
-ALTURA_REL_MIN = 0.4                # altura minima relativa ao digito "tipico" da foto
+ALTURA_REL_MIN = 0.5                # altura minima relativa a mediana dos digitos da foto
+FRAG_GAP_MAX = 0.25                 # fragmento: folga vertical maxima (fracao da altura do digito)
+FRAG_OVERLAP_MIN = 0.3              # fragmento: sobreposicao horizontal minima (fracao da largura)
+EXTRA_MAX = 3                       # reparo por contagem: ate quantos componentes a mais tolerar
+ESPACAMENTO_MAX = 2.2               # aviso se um intervalo entre digitos for > 2.2x o intervalo mediano
 ALTURA_REL_MAX = 2.5                # altura maxima relativa a mediana (corta borda do quadro)
 
 ALIAS_CONDICAO = {
@@ -158,10 +162,10 @@ def _fragmento_de(a, b, H):
     if a["h"] > 0.2 * H or a["w"] > 2.0 * a["h"]:
         return False                          # moldura, borda ou rede de manchas nunca "adota" fragmentos
     ov = min(a["x"] + a["w"], b["x"] + b["w"]) - max(a["x"], b["x"])
-    if ov <= 0 or ov / min(a["w"], b["w"]) < 0.5:
+    if ov <= 0 or ov / min(a["w"], b["w"]) < FRAG_OVERLAP_MIN:
         return False
     gap = max(a["y"], b["y"]) - min(a["y"] + a["h"], b["y"] + b["h"])   # negativo se sobrepoe
-    return gap <= 0.15 * a["h"] and b["h"] <= 0.5 * a["h"]
+    return gap <= FRAG_GAP_MAX * a["h"] and b["h"] <= 0.6 * a["h"]
 
 
 def _fundir(a, b):
@@ -193,7 +197,7 @@ def filtrar(comps, H, W, digitos=True):
     """Descarta ruido, componentes que tocam a borda da ROI e formas implausiveis."""
     saida = []
     for c in comps:
-        if c["area"] < AREA_MIN_REL * H * W or c["h"] < ALTURA_MIN_REL * H:
+        if c["area"] < AREA_MIN_REL * H * W or c["h"] < ALTURA_MIN_REL * W:
             continue
         if c["x"] <= 0 or c["y"] <= 0 or c["x"] + c["w"] >= W or c["y"] + c["h"] >= H:
             continue
@@ -201,7 +205,7 @@ def filtrar(comps, H, W, digitos=True):
             continue
         saida.append(c)
     if digitos and saida:
-        ref = np.percentile([c["h"] for c in saida], 75)
+        ref = np.median([c["h"] for c in saida])
         saida = [c for c in saida if c["h"] >= ALTURA_REL_MIN * ref]
     if digitos and len(saida) >= 5:
         # descarta o que e muito mais alto que o digito tipico (borda do quadro, sombra, professor)
@@ -251,15 +255,52 @@ def unir_simbolo(comps):
             "h": y1 - y0, "area": sum(c["area"] for c in sel)}
 
 
-def segmentar(img_bgr, tipo, metodo=METODO, condicao="ref"):
-    img, (x0, y0, x1, y1) = preparar(img_bgr, roi_da(condicao, tipo))
-    cinza = canal_cinza(img)[y0:y1, x0:x1]
-    binaria = morfologia(binarizar(cinza, metodo))
+def componentes_da_binaria(binaria, tipo):
+    """Componentes conexos -> juncao de fragmentos -> filtros."""
     H, W = binaria.shape
     comps, rot = extrair_componentes(binaria)
     comps = [c for c in comps if c["area"] >= FRAG_AREA_MIN_REL * H * W]
     comps = juntar_fragmentos(comps, H)
     comps = filtrar(comps, H, W, digitos=(tipo == "digitos"))
+    return comps, rot
+
+
+def reparar_linha(linha, n=DIGITOS_POR_LINHA):
+    """SO PARA ROTULAR A BASE (a ordem 0..9 e conhecida). Se a linha tem de 1 a EXTRA_MAX
+    componentes a mais que n, trata o menor deles: funde com o vizinho que ele sobrepoe
+    horizontalmente (fragmento de digito, ex.: barra do 7) ou descarta (sujeira).
+    O pipeline ao vivo (etapa 8) nao conhece a contagem e NAO usa esta funcao."""
+    linha = sorted(linha, key=lambda c: c["x"])
+    acoes = []
+    if not (n < len(linha) <= n + EXTRA_MAX):
+        return linha, acoes
+    while len(linha) > n:
+        i = int(np.argmin([c["area"] for c in linha]))
+        c, outros = linha[i], linha[:i] + linha[i + 1:]
+        ov = lambda d: min(c["x"] + c["w"], d["x"] + d["w"]) - max(c["x"], d["x"])
+        viz = max(outros, key=ov)
+        if ov(viz) >= 0.3 * c["w"]:
+            linha = [d for d in outros if d is not viz] + [_fundir(viz, c)]
+            acoes.append("fundido")
+        else:
+            linha = outros
+            acoes.append("descartado")
+        linha.sort(key=lambda d: d["x"])
+    return linha, acoes
+
+
+def espacamento_irregular(linha):
+    """Intervalo muito maior que o tipico entre centros sugere digito perdido (e outro sobrando)."""
+    cx = np.array([c["x"] + c["w"] / 2 for c in linha])
+    d = np.diff(cx)
+    return len(d) >= 3 and d.max() > ESPACAMENTO_MAX * np.median(d)
+
+
+def segmentar(img_bgr, tipo, metodo=METODO, condicao="ref"):
+    img, (x0, y0, x1, y1) = preparar(img_bgr, roi_da(condicao, tipo))
+    cinza = canal_cinza(img)[y0:y1, x0:x1]
+    binaria = morfologia(binarizar(cinza, metodo))
+    comps, rot = componentes_da_binaria(binaria, tipo)
     return {"img": img, "roi": (x0, y0, x1, y1), "binaria": binaria, "rot": rot, "comps": comps}
 
 
@@ -369,28 +410,39 @@ def comparar_binarizacao(foto, saida_png="comparacao_binarizacao.png"):
 # =====================================================================
 # Processamento da base
 # =====================================================================
-def registro(base, arquivo="", rotulo="", linha="", posicao="", status="ok"):
+def registro(base, arquivo="", rotulo="", linha="", posicao="", status="ok", obs=""):
     return {"arquivo": arquivo, "rotulo": rotulo, "escritor": base["escritor"],
             "condicao": base["condicao"], "conjunto": base["conjunto"], "caneta": base["caneta"],
             "linha": linha, "posicao": posicao, "origem": "real",
-            "foto_original": base["foto_original"], "status": status}
+            "foto_original": base["foto_original"], "status": status, "obs": obs}
 
 
 def tratar_digitos(foto, info, base, saida):
     esperadas = LINHAS_POR_ESCRITOR.get(base["escritor"], LINHAS_PADRAO)
     linhas = agrupar_linhas(info["comps"], esperadas)
     contagens = [len(l) for l in linhas]
+    reparos = []
+    for i, l in enumerate(linhas):
+        linhas[i], acoes = reparar_linha(l)
+        if acoes:
+            reparos.append(f"L{i + 1}: {len(l)}->{len(linhas[i])} ({', '.join(acoes)})")
     validas = [l for l in linhas if len(l) == DIGITOS_POR_LINHA]
     salvar_debug(saida, base["conjunto"], foto, info, linhas=linhas)
     if len(validas) != esperadas:
         print(f"[REVISAR] {foto.name}: linhas com {contagens} (esperado {esperadas}x{DIGITOS_POR_LINHA})")
         return [registro(base, status=f"revisar: linhas {contagens}, esperado {esperadas}x{DIGITOS_POR_LINHA}")]
+    obs = "; ".join(reparos)
+    irregulares = [f"L{i + 1}" for i, l in enumerate(linhas) if espacamento_irregular(l)]
+    if irregulares:
+        obs = (obs + "; " if obs else "") + "espacamento irregular " + ",".join(irregulares)
+    if obs:
+        print(f"[CONFERIR] {foto.name}: {obs}")
     regs = []
     for li, linha in enumerate(validas, start=1):
         for pi, c in enumerate(linha):
             nome = f"{base['escritor']}_{base['caneta']}_{base['condicao']}_L{li}_P{pi}.png"
             salvar_imagem(saida / "recortes" / base["conjunto"] / str(pi) / nome, recortar(info, c))
-            regs.append(registro(base, f"{base['conjunto']}/{pi}/{nome}", str(pi), li, pi))
+            regs.append(registro(base, f"{base['conjunto']}/{pi}/{nome}", str(pi), li, pi, obs=obs))
     return regs
 
 
@@ -493,11 +545,12 @@ def main():
 
     ok = novo[novo.status == "ok"]
     rev = novo[novo.status != "ok"]
+    conf = ok[ok.obs.fillna("") != ""] if "obs" in ok else ok.iloc[0:0]
     print("\nRecortes OK por conjunto e condicao:")
     print(ok.groupby(["conjunto", "condicao"]).size())
     print("\nRecortes por rotulo e conjunto:")
     print(pd.crosstab(ok.conjunto, ok.rotulo))
-    print(f"\nFotos a revisar: {rev.foto_original.nunique()}")
+    print(f"\nFotos a revisar: {rev.foto_original.nunique()} | com reparo/aviso a conferir: {conf.foto_original.nunique()}")
     print("CSV salvo em", csv)
 
 
