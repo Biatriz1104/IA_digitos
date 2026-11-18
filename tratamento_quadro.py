@@ -18,6 +18,7 @@ IMPORTANTE: ajuste os parametros olhando TREINO e VALIDACAO. O teste (E5, E6)
 so deve ser processado depois que os parametros estiverem congelados.
 """
 import argparse
+import csv
 import shutil
 from pathlib import Path
 
@@ -25,6 +26,7 @@ import cv2
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from base_comum import limpar_saida, atualizar_csv, checar_escritores
 
 # =====================================================================
 # PARAMETROS (ajuste olhando as imagens de debug de treino e validacao)
@@ -414,7 +416,7 @@ def registro(base, arquivo="", rotulo="", linha="", posicao="", status="ok", obs
     return {"arquivo": arquivo, "rotulo": rotulo, "escritor": base["escritor"],
             "condicao": base["condicao"], "conjunto": base["conjunto"], "caneta": base["caneta"],
             "linha": linha, "posicao": posicao, "origem": "real",
-            "foto_original": base["foto_original"], "status": status, "obs": obs}
+            "foto_original": base["foto_original"], "status": status, "obs": obs, "formato": "sequencial"}
 
 
 def tratar_digitos(foto, info, base, saida):
@@ -463,8 +465,7 @@ def processar_conjunto(conjunto, raiz, saida, metodo):
         print(f"Pasta nao encontrada: {pasta}")
         return []
     # limpa saidas antigas deste conjunto (nunca mexe em gan/)
-    shutil.rmtree(saida / "recortes" / conjunto, ignore_errors=True)
-    shutil.rmtree(saida / "debug" / conjunto, ignore_errors=True)
+    limpar_saida(saida, conjunto, "sequencial")
     registros = []
     for foto in sorted(pasta.rglob("*")):
         if foto.suffix.lower() not in EXTENSOES:
@@ -493,11 +494,13 @@ def processar_conjunto(conjunto, raiz, saida, metodo):
 # Carregar recortes para as proximas etapas (GAN, ajuste fino, avaliacao)
 # =====================================================================
 def carregar_recortes(saida="base_quadro_processada", conjuntos=("treino",),
-                      origens=("real",), incluir_simbolos=False):
+                      origens=("real",), incluir_simbolos=False,formatos=None):
     """Retorna x (N,28,28) float32 em [0,1], y (N,) e o DataFrame correspondente."""
     saida = Path(saida)
     df = pd.read_csv(saida / "base_quadro.csv", dtype=str, keep_default_na=False)
     df = df[(df.status == "ok") & df.conjunto.isin(conjuntos) & df.origem.isin(origens)]
+    if formatos is not None:
+        df = df[df.formato.isin(formatos)]
     if not incluir_simbolos:
         df = df[df.rotulo != "simbolo"]
     df = df.reset_index(drop=True)
@@ -537,11 +540,8 @@ def main():
 
     novo = pd.DataFrame(registros).astype(str)
     csv = saida / "base_quadro.csv"
-    if csv.exists():
-        antigo = pd.read_csv(csv, dtype=str, keep_default_na=False)
-        antigo = antigo[~antigo.conjunto.isin(args.conjuntos)]
-        novo = pd.concat([antigo, novo], ignore_index=True)
-    novo.to_csv(csv, index=False)
+    novo = atualizar_csv(csv, novo, args.conjuntos, "sequencial")
+    checar_escritores(novo)
 
     ok = novo[novo.status == "ok"]
     rev = novo[novo.status != "ok"]
