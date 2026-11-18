@@ -1,34 +1,25 @@
-import os
 import random
-import time
-import math
-from pathlib import Path
-from collections import defaultdict
 import numpy as np
-import pandas as pd
-import cv2
-import matplotlib.pyplot as plt
 import tensorflow as tf
 from tensorflow import keras
 from sklearn.model_selection import train_test_split
-from tensorflow.keras import layers
-from sklearn.metrics import (
-    accuracy_score,
-    confusion_matrix,
-    classification_report
-)
 from scipy.ndimage import gaussian_filter
+import cv2
+import matplotlib.pyplot as plt
 
+# ---------- 0. Reprodutibilidade ----------
 SEED = 42
 random.seed(SEED)
 np.random.seed(SEED)
 tf.random.set_seed(SEED)
 
+# ---------- 1. Carregar o MNIST (uma única vez) ----------
 (x_train_full, y_train_full), (x_test, y_test) = keras.datasets.mnist.load_data()
 
 assert x_train_full.shape == (60000, 28, 28)
 assert x_test.shape == (10000, 28, 28)
 
+# ---------- 2. Dividir treino (55k) e validação (5k) ----------
 x_train, x_val, y_train, y_val = train_test_split(
     x_train_full, y_train_full,
     test_size=5000,
@@ -70,11 +61,8 @@ print("LeNet: ", para_lenet(x_train).shape)
 print("Faixa de pixels:", x_train.min(), "a", x_train.max())
 print("Classes no treino:", np.bincount(y_train))
 print("Classes na validação:", np.bincount(y_val))
-print("Classes no teste:", np.bincount(y_test))
 
 
-
-#--------------aumentação de dados----------------
 
 
 rng = np.random.default_rng(SEED)
