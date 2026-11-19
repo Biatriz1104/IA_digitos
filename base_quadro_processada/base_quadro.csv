@@ -435,3 +435,258 @@ validacao/9/iso_E9_preto_ref(1).png,9,E9,ref(1),validacao,preto,,,real,E9_preto_
 validacao/9/iso_E9_preto_ref(2).png,9,E9,ref(2),validacao,preto,,,real,E9_preto_ref(2).jpg,ok,,isolado
 validacao/9/iso_E9_preto_ref(3).png,9,E9,ref(3),validacao,preto,,,real,E9_preto_ref(3).jpg,ok,,isolado
 validacao/9/iso_E9_preto_ref.png,9,E9,ref,validacao,preto,,,real,E9_preto_ref.jpg,ok,,isolado
+,,E5,angulo30,teste,azul,,,real,E5_azul_angulo30.jpg,"revisar: linhas [9, 8], esperado 2x10",,sequencial
+,,E5,distancia,teste,azul,,,real,E5_azul_distancia.jpg,"revisar: linhas [8, 8], esperado 2x10",,sequencial
+,,E5,iluminacao,teste,azul,,,real,E5_azul_iluminacao.jpg,"revisar: linhas [8, 10], esperado 2x10",,sequencial
+teste/0/E5_azul_ref_L1_P0.png,0,E5,ref,teste,azul,1,0,real,E5_azul_ref.jpg,ok,"L2: 13->10 (descartado, descartado, fundido); espacamento irregular L2",sequencial
+teste/1/E5_azul_ref_L1_P1.png,1,E5,ref,teste,azul,1,1,real,E5_azul_ref.jpg,ok,"L2: 13->10 (descartado, descartado, fundido); espacamento irregular L2",sequencial
+teste/2/E5_azul_ref_L1_P2.png,2,E5,ref,teste,azul,1,2,real,E5_azul_ref.jpg,ok,"L2: 13->10 (descartado, descartado, fundido); espacamento irregular L2",sequencial
+teste/3/E5_azul_ref_L1_P3.png,3,E5,ref,teste,azul,1,3,real,E5_azul_ref.jpg,ok,"L2: 13->10 (descartado, descartado, fundido); espacamento irregular L2",sequencial
+teste/4/E5_azul_ref_L1_P4.png,4,E5,ref,teste,azul,1,4,real,E5_azul_ref.jpg,ok,"L2: 13->10 (descartado, descartado, fundido); espacamento irregular L2",sequencial
+teste/5/E5_azul_ref_L1_P5.png,5,E5,ref,teste,azul,1,5,real,E5_azul_ref.jpg,ok,"L2: 13->10 (descartado, descartado, fundido); espacamento irregular L2",sequencial
+teste/6/E5_azul_ref_L1_P6.png,6,E5,ref,teste,azul,1,6,real,E5_azul_ref.jpg,ok,"L2: 13->10 (descartado, descartado, fundido); espacamento irregular L2",sequencial
+teste/7/E5_azul_ref_L1_P7.png,7,E5,ref,teste,azul,1,7,real,E5_azul_ref.jpg,ok,"L2: 13->10 (descartado, descartado, fundido); espacamento irregular L2",sequencial
+teste/8/E5_azul_ref_L1_P8.png,8,E5,ref,teste,azul,1,8,real,E5_azul_ref.jpg,ok,"L2: 13->10 (descartado, descartado, fundido); espacamento irregular L2",sequencial
+teste/9/E5_azul_ref_L1_P9.png,9,E5,ref,teste,azul,1,9,real,E5_azul_ref.jpg,ok,"L2: 13->10 (descartado, descartado, fundido); espacamento irregular L2",sequencial
+teste/0/E5_azul_ref_L2_P0.png,0,E5,ref,teste,azul,2,0,real,E5_azul_ref.jpg,ok,"L2: 13->10 (descartado, descartado, fundido); espacamento irregular L2",sequencial
+teste/1/E5_azul_ref_L2_P1.png,1,E5,ref,teste,azul,2,1,real,E5_azul_ref.jpg,ok,"L2: 13->10 (descartado, descartado, fundido); espacamento irregular L2",sequencial
+teste/2/E5_azul_ref_L2_P2.png,2,E5,ref,teste,azul,2,2,real,E5_azul_ref.jpg,ok,"L2: 13->10 (descartado, descartado, fundido); espacamento irregular L2",sequencial
+teste/3/E5_azul_ref_L2_P3.png,3,E5,ref,teste,azul,2,3,real,E5_azul_ref.jpg,ok,"L2: 13->10 (descartado, descartado, fundido); espacamento irregular L2",sequencial
+teste/4/E5_azul_ref_L2_P4.png,4,E5,ref,teste,azul,2,4,real,E5_azul_ref.jpg,ok,"L2: 13->10 (descartado, descartado, fundido); espacamento irregular L2",sequencial
+teste/5/E5_azul_ref_L2_P5.png,5,E5,ref,teste,azul,2,5,real,E5_azul_ref.jpg,ok,"L2: 13->10 (descartado, descartado, fundido); espacamento irregular L2",sequencial
+teste/6/E5_azul_ref_L2_P6.png,6,E5,ref,teste,azul,2,6,real,E5_azul_ref.jpg,ok,"L2: 13->10 (descartado, descartado, fundido); espacamento irregular L2",sequencial
+teste/7/E5_azul_ref_L2_P7.png,7,E5,ref,teste,azul,2,7,real,E5_azul_ref.jpg,ok,"L2: 13->10 (descartado, descartado, fundido); espacamento irregular L2",sequencial
+teste/8/E5_azul_ref_L2_P8.png,8,E5,ref,teste,azul,2,8,real,E5_azul_ref.jpg,ok,"L2: 13->10 (descartado, descartado, fundido); espacamento irregular L2",sequencial
+teste/9/E5_azul_ref_L2_P9.png,9,E5,ref,teste,azul,2,9,real,E5_azul_ref.jpg,ok,"L2: 13->10 (descartado, descartado, fundido); espacamento irregular L2",sequencial
+,,E5,angulo30,teste,preto,,,real,E5_preto_angulo30.jpg,"revisar: linhas [3, 17], esperado 2x10",,sequencial
+teste/0/E5_preto_distancia_L1_P0.png,0,E5,distancia,teste,preto,1,0,real,E5_preto_distancia.jpg,ok,,sequencial
+teste/1/E5_preto_distancia_L1_P1.png,1,E5,distancia,teste,preto,1,1,real,E5_preto_distancia.jpg,ok,,sequencial
+teste/2/E5_preto_distancia_L1_P2.png,2,E5,distancia,teste,preto,1,2,real,E5_preto_distancia.jpg,ok,,sequencial
+teste/3/E5_preto_distancia_L1_P3.png,3,E5,distancia,teste,preto,1,3,real,E5_preto_distancia.jpg,ok,,sequencial
+teste/4/E5_preto_distancia_L1_P4.png,4,E5,distancia,teste,preto,1,4,real,E5_preto_distancia.jpg,ok,,sequencial
+teste/5/E5_preto_distancia_L1_P5.png,5,E5,distancia,teste,preto,1,5,real,E5_preto_distancia.jpg,ok,,sequencial
+teste/6/E5_preto_distancia_L1_P6.png,6,E5,distancia,teste,preto,1,6,real,E5_preto_distancia.jpg,ok,,sequencial
+teste/7/E5_preto_distancia_L1_P7.png,7,E5,distancia,teste,preto,1,7,real,E5_preto_distancia.jpg,ok,,sequencial
+teste/8/E5_preto_distancia_L1_P8.png,8,E5,distancia,teste,preto,1,8,real,E5_preto_distancia.jpg,ok,,sequencial
+teste/9/E5_preto_distancia_L1_P9.png,9,E5,distancia,teste,preto,1,9,real,E5_preto_distancia.jpg,ok,,sequencial
+teste/0/E5_preto_distancia_L2_P0.png,0,E5,distancia,teste,preto,2,0,real,E5_preto_distancia.jpg,ok,,sequencial
+teste/1/E5_preto_distancia_L2_P1.png,1,E5,distancia,teste,preto,2,1,real,E5_preto_distancia.jpg,ok,,sequencial
+teste/2/E5_preto_distancia_L2_P2.png,2,E5,distancia,teste,preto,2,2,real,E5_preto_distancia.jpg,ok,,sequencial
+teste/3/E5_preto_distancia_L2_P3.png,3,E5,distancia,teste,preto,2,3,real,E5_preto_distancia.jpg,ok,,sequencial
+teste/4/E5_preto_distancia_L2_P4.png,4,E5,distancia,teste,preto,2,4,real,E5_preto_distancia.jpg,ok,,sequencial
+teste/5/E5_preto_distancia_L2_P5.png,5,E5,distancia,teste,preto,2,5,real,E5_preto_distancia.jpg,ok,,sequencial
+teste/6/E5_preto_distancia_L2_P6.png,6,E5,distancia,teste,preto,2,6,real,E5_preto_distancia.jpg,ok,,sequencial
+teste/7/E5_preto_distancia_L2_P7.png,7,E5,distancia,teste,preto,2,7,real,E5_preto_distancia.jpg,ok,,sequencial
+teste/8/E5_preto_distancia_L2_P8.png,8,E5,distancia,teste,preto,2,8,real,E5_preto_distancia.jpg,ok,,sequencial
+teste/9/E5_preto_distancia_L2_P9.png,9,E5,distancia,teste,preto,2,9,real,E5_preto_distancia.jpg,ok,,sequencial
+teste/0/E5_preto_iluminacao_L1_P0.png,0,E5,iluminacao,teste,preto,1,0,real,E5_preto_iluminacao.jpg,ok,,sequencial
+teste/1/E5_preto_iluminacao_L1_P1.png,1,E5,iluminacao,teste,preto,1,1,real,E5_preto_iluminacao.jpg,ok,,sequencial
+teste/2/E5_preto_iluminacao_L1_P2.png,2,E5,iluminacao,teste,preto,1,2,real,E5_preto_iluminacao.jpg,ok,,sequencial
+teste/3/E5_preto_iluminacao_L1_P3.png,3,E5,iluminacao,teste,preto,1,3,real,E5_preto_iluminacao.jpg,ok,,sequencial
+teste/4/E5_preto_iluminacao_L1_P4.png,4,E5,iluminacao,teste,preto,1,4,real,E5_preto_iluminacao.jpg,ok,,sequencial
+teste/5/E5_preto_iluminacao_L1_P5.png,5,E5,iluminacao,teste,preto,1,5,real,E5_preto_iluminacao.jpg,ok,,sequencial
+teste/6/E5_preto_iluminacao_L1_P6.png,6,E5,iluminacao,teste,preto,1,6,real,E5_preto_iluminacao.jpg,ok,,sequencial
+teste/7/E5_preto_iluminacao_L1_P7.png,7,E5,iluminacao,teste,preto,1,7,real,E5_preto_iluminacao.jpg,ok,,sequencial
+teste/8/E5_preto_iluminacao_L1_P8.png,8,E5,iluminacao,teste,preto,1,8,real,E5_preto_iluminacao.jpg,ok,,sequencial
+teste/9/E5_preto_iluminacao_L1_P9.png,9,E5,iluminacao,teste,preto,1,9,real,E5_preto_iluminacao.jpg,ok,,sequencial
+teste/0/E5_preto_iluminacao_L2_P0.png,0,E5,iluminacao,teste,preto,2,0,real,E5_preto_iluminacao.jpg,ok,,sequencial
+teste/1/E5_preto_iluminacao_L2_P1.png,1,E5,iluminacao,teste,preto,2,1,real,E5_preto_iluminacao.jpg,ok,,sequencial
+teste/2/E5_preto_iluminacao_L2_P2.png,2,E5,iluminacao,teste,preto,2,2,real,E5_preto_iluminacao.jpg,ok,,sequencial
+teste/3/E5_preto_iluminacao_L2_P3.png,3,E5,iluminacao,teste,preto,2,3,real,E5_preto_iluminacao.jpg,ok,,sequencial
+teste/4/E5_preto_iluminacao_L2_P4.png,4,E5,iluminacao,teste,preto,2,4,real,E5_preto_iluminacao.jpg,ok,,sequencial
+teste/5/E5_preto_iluminacao_L2_P5.png,5,E5,iluminacao,teste,preto,2,5,real,E5_preto_iluminacao.jpg,ok,,sequencial
+teste/6/E5_preto_iluminacao_L2_P6.png,6,E5,iluminacao,teste,preto,2,6,real,E5_preto_iluminacao.jpg,ok,,sequencial
+teste/7/E5_preto_iluminacao_L2_P7.png,7,E5,iluminacao,teste,preto,2,7,real,E5_preto_iluminacao.jpg,ok,,sequencial
+teste/8/E5_preto_iluminacao_L2_P8.png,8,E5,iluminacao,teste,preto,2,8,real,E5_preto_iluminacao.jpg,ok,,sequencial
+teste/9/E5_preto_iluminacao_L2_P9.png,9,E5,iluminacao,teste,preto,2,9,real,E5_preto_iluminacao.jpg,ok,,sequencial
+teste/0/E5_preto_ref_L1_P0.png,0,E5,ref,teste,preto,1,0,real,E5_preto_ref.jpg,ok,,sequencial
+teste/1/E5_preto_ref_L1_P1.png,1,E5,ref,teste,preto,1,1,real,E5_preto_ref.jpg,ok,,sequencial
+teste/2/E5_preto_ref_L1_P2.png,2,E5,ref,teste,preto,1,2,real,E5_preto_ref.jpg,ok,,sequencial
+teste/3/E5_preto_ref_L1_P3.png,3,E5,ref,teste,preto,1,3,real,E5_preto_ref.jpg,ok,,sequencial
+teste/4/E5_preto_ref_L1_P4.png,4,E5,ref,teste,preto,1,4,real,E5_preto_ref.jpg,ok,,sequencial
+teste/5/E5_preto_ref_L1_P5.png,5,E5,ref,teste,preto,1,5,real,E5_preto_ref.jpg,ok,,sequencial
+teste/6/E5_preto_ref_L1_P6.png,6,E5,ref,teste,preto,1,6,real,E5_preto_ref.jpg,ok,,sequencial
+teste/7/E5_preto_ref_L1_P7.png,7,E5,ref,teste,preto,1,7,real,E5_preto_ref.jpg,ok,,sequencial
+teste/8/E5_preto_ref_L1_P8.png,8,E5,ref,teste,preto,1,8,real,E5_preto_ref.jpg,ok,,sequencial
+teste/9/E5_preto_ref_L1_P9.png,9,E5,ref,teste,preto,1,9,real,E5_preto_ref.jpg,ok,,sequencial
+teste/0/E5_preto_ref_L2_P0.png,0,E5,ref,teste,preto,2,0,real,E5_preto_ref.jpg,ok,,sequencial
+teste/1/E5_preto_ref_L2_P1.png,1,E5,ref,teste,preto,2,1,real,E5_preto_ref.jpg,ok,,sequencial
+teste/2/E5_preto_ref_L2_P2.png,2,E5,ref,teste,preto,2,2,real,E5_preto_ref.jpg,ok,,sequencial
+teste/3/E5_preto_ref_L2_P3.png,3,E5,ref,teste,preto,2,3,real,E5_preto_ref.jpg,ok,,sequencial
+teste/4/E5_preto_ref_L2_P4.png,4,E5,ref,teste,preto,2,4,real,E5_preto_ref.jpg,ok,,sequencial
+teste/5/E5_preto_ref_L2_P5.png,5,E5,ref,teste,preto,2,5,real,E5_preto_ref.jpg,ok,,sequencial
+teste/6/E5_preto_ref_L2_P6.png,6,E5,ref,teste,preto,2,6,real,E5_preto_ref.jpg,ok,,sequencial
+teste/7/E5_preto_ref_L2_P7.png,7,E5,ref,teste,preto,2,7,real,E5_preto_ref.jpg,ok,,sequencial
+teste/8/E5_preto_ref_L2_P8.png,8,E5,ref,teste,preto,2,8,real,E5_preto_ref.jpg,ok,,sequencial
+teste/9/E5_preto_ref_L2_P9.png,9,E5,ref,teste,preto,2,9,real,E5_preto_ref.jpg,ok,,sequencial
+teste/simbolo/E5_preto_simbolo_01.png,simbolo,E5,ref,teste,preto,,,real,E5_preto_simbolo_01.jpg,ok,,sequencial
+teste/simbolo/E5_preto_simbolo_02.png,simbolo,E5,ref,teste,preto,,,real,E5_preto_simbolo_02.jpg,ok,,sequencial
+teste/simbolo/E5_preto_simbolo_03.png,simbolo,E5,ref,teste,preto,,,real,E5_preto_simbolo_03.jpg,ok,,sequencial
+teste/simbolo/E5_preto_simbolo_04.png,simbolo,E5,ref,teste,preto,,,real,E5_preto_simbolo_04.jpg,ok,,sequencial
+teste/simbolo/E5_preto_simbolo_05.png,simbolo,E5,ref,teste,preto,,,real,E5_preto_simbolo_05.jpg,ok,,sequencial
+teste/simbolo/E5_preto_simbolo_06.png,simbolo,E5,ref,teste,preto,,,real,E5_preto_simbolo_06.jpg,ok,,sequencial
+teste/simbolo/E5_preto_simbolo_07.png,simbolo,E5,ref,teste,preto,,,real,E5_preto_simbolo_07.jpg,ok,,sequencial
+teste/simbolo/E5_preto_simbolo_08.png,simbolo,E5,ref,teste,preto,,,real,E5_preto_simbolo_08.jpg,ok,,sequencial
+teste/simbolo/E5_preto_simbolo_09.png,simbolo,E5,ref,teste,preto,,,real,E5_preto_simbolo_09.jpg,ok,,sequencial
+teste/simbolo/E5_preto_simbolo_10.png,simbolo,E5,ref,teste,preto,,,real,E5_preto_simbolo_10.jpg,ok,,sequencial
+teste/simbolo/E5_preto_simbolo_11.png,simbolo,E5,ref,teste,preto,,,real,E5_preto_simbolo_11.jpg,ok,,sequencial
+teste/simbolo/E5_preto_simbolo_12.png,simbolo,E5,ref,teste,preto,,,real,E5_preto_simbolo_12.jpg,ok,,sequencial
+teste/simbolo/E5_preto_simbolo_13.png,simbolo,E5,ref,teste,preto,,,real,E5_preto_simbolo_13.jpg,ok,,sequencial
+teste/simbolo/E5_preto_simbolo_14.png,simbolo,E5,ref,teste,preto,,,real,E5_preto_simbolo_14.jpg,ok,,sequencial
+,,E6,angulo30,teste,azul,,,real,E6_azul_angulo30.jpg,"revisar: linhas [13, 1], esperado 2x10",,sequencial
+,,E6,distancia,teste,azul,,,real,E6_azul_distancia.jpg,"revisar: linhas [8, 8], esperado 2x10",,sequencial
+,,E6,iluminacao,teste,azul,,,real,E6_azul_iluminacao.jpg,"revisar: linhas [9, 9], esperado 2x10",,sequencial
+,,E6,ref,teste,azul,,,real,E6_azul_ref.jpg,"revisar: linhas [9, 10], esperado 2x10",,sequencial
+teste/0/E6_preto_angulo30_L1_P0.png,0,E6,angulo30,teste,preto,1,0,real,E6_preto_angulo30.jpg,ok,,sequencial
+teste/1/E6_preto_angulo30_L1_P1.png,1,E6,angulo30,teste,preto,1,1,real,E6_preto_angulo30.jpg,ok,,sequencial
+teste/2/E6_preto_angulo30_L1_P2.png,2,E6,angulo30,teste,preto,1,2,real,E6_preto_angulo30.jpg,ok,,sequencial
+teste/3/E6_preto_angulo30_L1_P3.png,3,E6,angulo30,teste,preto,1,3,real,E6_preto_angulo30.jpg,ok,,sequencial
+teste/4/E6_preto_angulo30_L1_P4.png,4,E6,angulo30,teste,preto,1,4,real,E6_preto_angulo30.jpg,ok,,sequencial
+teste/5/E6_preto_angulo30_L1_P5.png,5,E6,angulo30,teste,preto,1,5,real,E6_preto_angulo30.jpg,ok,,sequencial
+teste/6/E6_preto_angulo30_L1_P6.png,6,E6,angulo30,teste,preto,1,6,real,E6_preto_angulo30.jpg,ok,,sequencial
+teste/7/E6_preto_angulo30_L1_P7.png,7,E6,angulo30,teste,preto,1,7,real,E6_preto_angulo30.jpg,ok,,sequencial
+teste/8/E6_preto_angulo30_L1_P8.png,8,E6,angulo30,teste,preto,1,8,real,E6_preto_angulo30.jpg,ok,,sequencial
+teste/9/E6_preto_angulo30_L1_P9.png,9,E6,angulo30,teste,preto,1,9,real,E6_preto_angulo30.jpg,ok,,sequencial
+teste/0/E6_preto_angulo30_L2_P0.png,0,E6,angulo30,teste,preto,2,0,real,E6_preto_angulo30.jpg,ok,,sequencial
+teste/1/E6_preto_angulo30_L2_P1.png,1,E6,angulo30,teste,preto,2,1,real,E6_preto_angulo30.jpg,ok,,sequencial
+teste/2/E6_preto_angulo30_L2_P2.png,2,E6,angulo30,teste,preto,2,2,real,E6_preto_angulo30.jpg,ok,,sequencial
+teste/3/E6_preto_angulo30_L2_P3.png,3,E6,angulo30,teste,preto,2,3,real,E6_preto_angulo30.jpg,ok,,sequencial
+teste/4/E6_preto_angulo30_L2_P4.png,4,E6,angulo30,teste,preto,2,4,real,E6_preto_angulo30.jpg,ok,,sequencial
+teste/5/E6_preto_angulo30_L2_P5.png,5,E6,angulo30,teste,preto,2,5,real,E6_preto_angulo30.jpg,ok,,sequencial
+teste/6/E6_preto_angulo30_L2_P6.png,6,E6,angulo30,teste,preto,2,6,real,E6_preto_angulo30.jpg,ok,,sequencial
+teste/7/E6_preto_angulo30_L2_P7.png,7,E6,angulo30,teste,preto,2,7,real,E6_preto_angulo30.jpg,ok,,sequencial
+teste/8/E6_preto_angulo30_L2_P8.png,8,E6,angulo30,teste,preto,2,8,real,E6_preto_angulo30.jpg,ok,,sequencial
+teste/9/E6_preto_angulo30_L2_P9.png,9,E6,angulo30,teste,preto,2,9,real,E6_preto_angulo30.jpg,ok,,sequencial
+teste/0/E6_preto_distancia_L1_P0.png,0,E6,distancia,teste,preto,1,0,real,E6_preto_distancia.jpg,ok,,sequencial
+teste/1/E6_preto_distancia_L1_P1.png,1,E6,distancia,teste,preto,1,1,real,E6_preto_distancia.jpg,ok,,sequencial
+teste/2/E6_preto_distancia_L1_P2.png,2,E6,distancia,teste,preto,1,2,real,E6_preto_distancia.jpg,ok,,sequencial
+teste/3/E6_preto_distancia_L1_P3.png,3,E6,distancia,teste,preto,1,3,real,E6_preto_distancia.jpg,ok,,sequencial
+teste/4/E6_preto_distancia_L1_P4.png,4,E6,distancia,teste,preto,1,4,real,E6_preto_distancia.jpg,ok,,sequencial
+teste/5/E6_preto_distancia_L1_P5.png,5,E6,distancia,teste,preto,1,5,real,E6_preto_distancia.jpg,ok,,sequencial
+teste/6/E6_preto_distancia_L1_P6.png,6,E6,distancia,teste,preto,1,6,real,E6_preto_distancia.jpg,ok,,sequencial
+teste/7/E6_preto_distancia_L1_P7.png,7,E6,distancia,teste,preto,1,7,real,E6_preto_distancia.jpg,ok,,sequencial
+teste/8/E6_preto_distancia_L1_P8.png,8,E6,distancia,teste,preto,1,8,real,E6_preto_distancia.jpg,ok,,sequencial
+teste/9/E6_preto_distancia_L1_P9.png,9,E6,distancia,teste,preto,1,9,real,E6_preto_distancia.jpg,ok,,sequencial
+teste/0/E6_preto_distancia_L2_P0.png,0,E6,distancia,teste,preto,2,0,real,E6_preto_distancia.jpg,ok,,sequencial
+teste/1/E6_preto_distancia_L2_P1.png,1,E6,distancia,teste,preto,2,1,real,E6_preto_distancia.jpg,ok,,sequencial
+teste/2/E6_preto_distancia_L2_P2.png,2,E6,distancia,teste,preto,2,2,real,E6_preto_distancia.jpg,ok,,sequencial
+teste/3/E6_preto_distancia_L2_P3.png,3,E6,distancia,teste,preto,2,3,real,E6_preto_distancia.jpg,ok,,sequencial
+teste/4/E6_preto_distancia_L2_P4.png,4,E6,distancia,teste,preto,2,4,real,E6_preto_distancia.jpg,ok,,sequencial
+teste/5/E6_preto_distancia_L2_P5.png,5,E6,distancia,teste,preto,2,5,real,E6_preto_distancia.jpg,ok,,sequencial
+teste/6/E6_preto_distancia_L2_P6.png,6,E6,distancia,teste,preto,2,6,real,E6_preto_distancia.jpg,ok,,sequencial
+teste/7/E6_preto_distancia_L2_P7.png,7,E6,distancia,teste,preto,2,7,real,E6_preto_distancia.jpg,ok,,sequencial
+teste/8/E6_preto_distancia_L2_P8.png,8,E6,distancia,teste,preto,2,8,real,E6_preto_distancia.jpg,ok,,sequencial
+teste/9/E6_preto_distancia_L2_P9.png,9,E6,distancia,teste,preto,2,9,real,E6_preto_distancia.jpg,ok,,sequencial
+teste/0/E6_preto_iluminacao_L1_P0.png,0,E6,iluminacao,teste,preto,1,0,real,E6_preto_iluminacao.jpg,ok,,sequencial
+teste/1/E6_preto_iluminacao_L1_P1.png,1,E6,iluminacao,teste,preto,1,1,real,E6_preto_iluminacao.jpg,ok,,sequencial
+teste/2/E6_preto_iluminacao_L1_P2.png,2,E6,iluminacao,teste,preto,1,2,real,E6_preto_iluminacao.jpg,ok,,sequencial
+teste/3/E6_preto_iluminacao_L1_P3.png,3,E6,iluminacao,teste,preto,1,3,real,E6_preto_iluminacao.jpg,ok,,sequencial
+teste/4/E6_preto_iluminacao_L1_P4.png,4,E6,iluminacao,teste,preto,1,4,real,E6_preto_iluminacao.jpg,ok,,sequencial
+teste/5/E6_preto_iluminacao_L1_P5.png,5,E6,iluminacao,teste,preto,1,5,real,E6_preto_iluminacao.jpg,ok,,sequencial
+teste/6/E6_preto_iluminacao_L1_P6.png,6,E6,iluminacao,teste,preto,1,6,real,E6_preto_iluminacao.jpg,ok,,sequencial
+teste/7/E6_preto_iluminacao_L1_P7.png,7,E6,iluminacao,teste,preto,1,7,real,E6_preto_iluminacao.jpg,ok,,sequencial
+teste/8/E6_preto_iluminacao_L1_P8.png,8,E6,iluminacao,teste,preto,1,8,real,E6_preto_iluminacao.jpg,ok,,sequencial
+teste/9/E6_preto_iluminacao_L1_P9.png,9,E6,iluminacao,teste,preto,1,9,real,E6_preto_iluminacao.jpg,ok,,sequencial
+teste/0/E6_preto_iluminacao_L2_P0.png,0,E6,iluminacao,teste,preto,2,0,real,E6_preto_iluminacao.jpg,ok,,sequencial
+teste/1/E6_preto_iluminacao_L2_P1.png,1,E6,iluminacao,teste,preto,2,1,real,E6_preto_iluminacao.jpg,ok,,sequencial
+teste/2/E6_preto_iluminacao_L2_P2.png,2,E6,iluminacao,teste,preto,2,2,real,E6_preto_iluminacao.jpg,ok,,sequencial
+teste/3/E6_preto_iluminacao_L2_P3.png,3,E6,iluminacao,teste,preto,2,3,real,E6_preto_iluminacao.jpg,ok,,sequencial
+teste/4/E6_preto_iluminacao_L2_P4.png,4,E6,iluminacao,teste,preto,2,4,real,E6_preto_iluminacao.jpg,ok,,sequencial
+teste/5/E6_preto_iluminacao_L2_P5.png,5,E6,iluminacao,teste,preto,2,5,real,E6_preto_iluminacao.jpg,ok,,sequencial
+teste/6/E6_preto_iluminacao_L2_P6.png,6,E6,iluminacao,teste,preto,2,6,real,E6_preto_iluminacao.jpg,ok,,sequencial
+teste/7/E6_preto_iluminacao_L2_P7.png,7,E6,iluminacao,teste,preto,2,7,real,E6_preto_iluminacao.jpg,ok,,sequencial
+teste/8/E6_preto_iluminacao_L2_P8.png,8,E6,iluminacao,teste,preto,2,8,real,E6_preto_iluminacao.jpg,ok,,sequencial
+teste/9/E6_preto_iluminacao_L2_P9.png,9,E6,iluminacao,teste,preto,2,9,real,E6_preto_iluminacao.jpg,ok,,sequencial
+teste/0/E6_preto_ref_L1_P0.png,0,E6,ref,teste,preto,1,0,real,E6_preto_ref.jpg,ok,,sequencial
+teste/1/E6_preto_ref_L1_P1.png,1,E6,ref,teste,preto,1,1,real,E6_preto_ref.jpg,ok,,sequencial
+teste/2/E6_preto_ref_L1_P2.png,2,E6,ref,teste,preto,1,2,real,E6_preto_ref.jpg,ok,,sequencial
+teste/3/E6_preto_ref_L1_P3.png,3,E6,ref,teste,preto,1,3,real,E6_preto_ref.jpg,ok,,sequencial
+teste/4/E6_preto_ref_L1_P4.png,4,E6,ref,teste,preto,1,4,real,E6_preto_ref.jpg,ok,,sequencial
+teste/5/E6_preto_ref_L1_P5.png,5,E6,ref,teste,preto,1,5,real,E6_preto_ref.jpg,ok,,sequencial
+teste/6/E6_preto_ref_L1_P6.png,6,E6,ref,teste,preto,1,6,real,E6_preto_ref.jpg,ok,,sequencial
+teste/7/E6_preto_ref_L1_P7.png,7,E6,ref,teste,preto,1,7,real,E6_preto_ref.jpg,ok,,sequencial
+teste/8/E6_preto_ref_L1_P8.png,8,E6,ref,teste,preto,1,8,real,E6_preto_ref.jpg,ok,,sequencial
+teste/9/E6_preto_ref_L1_P9.png,9,E6,ref,teste,preto,1,9,real,E6_preto_ref.jpg,ok,,sequencial
+teste/0/E6_preto_ref_L2_P0.png,0,E6,ref,teste,preto,2,0,real,E6_preto_ref.jpg,ok,,sequencial
+teste/1/E6_preto_ref_L2_P1.png,1,E6,ref,teste,preto,2,1,real,E6_preto_ref.jpg,ok,,sequencial
+teste/2/E6_preto_ref_L2_P2.png,2,E6,ref,teste,preto,2,2,real,E6_preto_ref.jpg,ok,,sequencial
+teste/3/E6_preto_ref_L2_P3.png,3,E6,ref,teste,preto,2,3,real,E6_preto_ref.jpg,ok,,sequencial
+teste/4/E6_preto_ref_L2_P4.png,4,E6,ref,teste,preto,2,4,real,E6_preto_ref.jpg,ok,,sequencial
+teste/5/E6_preto_ref_L2_P5.png,5,E6,ref,teste,preto,2,5,real,E6_preto_ref.jpg,ok,,sequencial
+teste/6/E6_preto_ref_L2_P6.png,6,E6,ref,teste,preto,2,6,real,E6_preto_ref.jpg,ok,,sequencial
+teste/7/E6_preto_ref_L2_P7.png,7,E6,ref,teste,preto,2,7,real,E6_preto_ref.jpg,ok,,sequencial
+teste/8/E6_preto_ref_L2_P8.png,8,E6,ref,teste,preto,2,8,real,E6_preto_ref.jpg,ok,,sequencial
+teste/9/E6_preto_ref_L2_P9.png,9,E6,ref,teste,preto,2,9,real,E6_preto_ref.jpg,ok,,sequencial
+teste/simbolo/E6_preto_simbolo_01.png,simbolo,E6,ref,teste,preto,,,real,E6_preto_simbolo_01.jpg,ok,,sequencial
+teste/simbolo/E6_preto_simbolo_02.png,simbolo,E6,ref,teste,preto,,,real,E6_preto_simbolo_02.jpg,ok,,sequencial
+teste/simbolo/E6_preto_simbolo_03.png,simbolo,E6,ref,teste,preto,,,real,E6_preto_simbolo_03.jpg,ok,,sequencial
+teste/simbolo/E6_preto_simbolo_04.png,simbolo,E6,ref,teste,preto,,,real,E6_preto_simbolo_04.jpg,ok,,sequencial
+teste/simbolo/E6_preto_simbolo_05.png,simbolo,E6,ref,teste,preto,,,real,E6_preto_simbolo_05.jpg,ok,,sequencial
+teste/simbolo/E6_preto_simbolo_06.png,simbolo,E6,ref,teste,preto,,,real,E6_preto_simbolo_06.jpg,ok,,sequencial
+teste/simbolo/E6_preto_simbolo_07.png,simbolo,E6,ref,teste,preto,,,real,E6_preto_simbolo_07.jpg,ok,,sequencial
+teste/simbolo/E6_preto_simbolo_08.png,simbolo,E6,ref,teste,preto,,,real,E6_preto_simbolo_08.jpg,ok,,sequencial
+teste/simbolo/E6_preto_simbolo_09.png,simbolo,E6,ref,teste,preto,,,real,E6_preto_simbolo_09.jpg,ok,,sequencial
+teste/simbolo/E6_preto_simbolo_10.png,simbolo,E6,ref,teste,preto,,,real,E6_preto_simbolo_10.jpg,ok,,sequencial
+teste/simbolo/E6_preto_simbolo_11.png,simbolo,E6,ref,teste,preto,,,real,E6_preto_simbolo_11.jpg,ok,,sequencial
+teste/simbolo/E6_preto_simbolo_12.png,simbolo,E6,ref,teste,preto,,,real,E6_preto_simbolo_12.jpg,ok,,sequencial
+teste/simbolo/E6_preto_simbolo_13.png,simbolo,E6,ref,teste,preto,,,real,E6_preto_simbolo_13.jpg,ok,,sequencial
+teste/0/iso_E11_azul_ref(1).png,0,E11,ref(1),teste,azul,,,real,E11_azul_ref(1).jpg,ok,,isolado
+teste/0/iso_E11_azul_ref(2).png,0,E11,ref(2),teste,azul,,,real,E11_azul_ref(2).jpg,ok,,isolado
+teste/0/iso_E11_azul_ref(3).png,0,E11,ref(3),teste,azul,,,real,E11_azul_ref(3).jpg,ok,19 fragmento(s) fundido(s); outro objeto grande na foto,isolado
+teste/0/iso_E11_azul_ref(4).png,0,E11,ref(4),teste,azul,,,real,E11_azul_ref(4).jpg,ok,1 fragmento(s) fundido(s),isolado
+teste/0/iso_E11_azul_ref(5).png,0,E11,ref(5),teste,azul,,,real,E11_azul_ref(5).jpg,ok,1 fragmento(s) fundido(s); outro objeto grande na foto,isolado
+teste/0/iso_E11_azul_ref.png,0,E11,ref,teste,azul,,,real,E11_azul_ref.jpg,ok,,isolado
+teste/1/iso_E11_azul_ref(1).png,1,E11,ref(1),teste,azul,,,real,E11_azul_ref(1).jpg,ok,,isolado
+teste/1/iso_E11_azul_ref(2).png,1,E11,ref(2),teste,azul,,,real,E11_azul_ref(2).jpg,ok,1 fragmento(s) fundido(s),isolado
+teste/1/iso_E11_azul_ref(3).png,1,E11,ref(3),teste,azul,,,real,E11_azul_ref(3).jpg,ok,outro objeto grande na foto,isolado
+teste/1/iso_E11_azul_ref(4).png,1,E11,ref(4),teste,azul,,,real,E11_azul_ref(4).jpg,ok,2 fragmento(s) fundido(s),isolado
+teste/1/iso_E11_azul_ref.png,1,E11,ref,teste,azul,,,real,E11_azul_ref.jpg,ok,outro objeto grande na foto,isolado
+teste/1/iso_E11_preto_ref.png,1,E11,ref,teste,preto,,,real,E11_preto_ref.jpg,ok,outro objeto grande na foto,isolado
+teste/2/iso_E11_preto_ref(1).png,2,E11,ref(1),teste,preto,,,real,E11_preto_ref(1).jpg,ok,,isolado
+teste/2/iso_E11_preto_ref(2).png,2,E11,ref(2),teste,preto,,,real,E11_preto_ref(2).jpg,ok,,isolado
+teste/2/iso_E11_preto_ref(3).png,2,E11,ref(3),teste,preto,,,real,E11_preto_ref(3).jpg,ok,7 fragmento(s) fundido(s),isolado
+teste/2/iso_E11_preto_ref(4).png,2,E11,ref(4),teste,preto,,,real,E11_preto_ref(4).jpg,ok,outro objeto grande na foto,isolado
+teste/2/iso_E11_preto_ref(5).png,2,E11,ref(5),teste,preto,,,real,E11_preto_ref(5).jpg,ok,outro objeto grande na foto,isolado
+teste/2/iso_E11_preto_ref.png,2,E11,ref,teste,preto,,,real,E11_preto_ref.jpg,ok,,isolado
+teste/3/iso_E11_preto_ref(1).png,3,E11,ref(1),teste,preto,,,real,E11_preto_ref(1).jpg,ok,,isolado
+teste/3/iso_E11_preto_ref(2).png,3,E11,ref(2),teste,preto,,,real,E11_preto_ref(2).jpg,ok,,isolado
+teste/3/iso_E11_preto_ref(3).png,3,E11,ref(3),teste,preto,,,real,E11_preto_ref(3).jpg,ok,,isolado
+teste/3/iso_E11_preto_ref(4).png,3,E11,ref(4),teste,preto,,,real,E11_preto_ref(4).jpg,ok,4 fragmento(s) fundido(s),isolado
+teste/3/iso_E11_preto_ref(5).png,3,E11,ref(5),teste,preto,,,real,E11_preto_ref(5).jpg,ok,6 fragmento(s) fundido(s),isolado
+teste/3/iso_E11_preto_ref.png,3,E11,ref,teste,preto,,,real,E11_preto_ref.jpg,ok,1 fragmento(s) fundido(s),isolado
+teste/4/iso_E11_preto_ref(1).png,4,E11,ref(1),teste,preto,,,real,E11_preto_ref(1).jpg,ok,1 fragmento(s) fundido(s),isolado
+teste/4/iso_E11_preto_ref(2).png,4,E11,ref(2),teste,preto,,,real,E11_preto_ref(2).jpg,ok,6 fragmento(s) fundido(s),isolado
+teste/4/iso_E11_preto_ref(3).png,4,E11,ref(3),teste,preto,,,real,E11_preto_ref(3).jpg,ok,13 fragmento(s) fundido(s),isolado
+teste/4/iso_E11_preto_ref(4).png,4,E11,ref(4),teste,preto,,,real,E11_preto_ref(4).jpg,ok,,isolado
+teste/4/iso_E11_preto_ref(5).png,4,E11,ref(5),teste,preto,,,real,E11_preto_ref(5).jpg,ok,outro objeto grande na foto,isolado
+teste/4/iso_E11_preto_ref.png,4,E11,ref,teste,preto,,,real,E11_preto_ref.jpg,ok,3 fragmento(s) fundido(s); outro objeto grande na foto,isolado
+teste/5/iso_E11_preto_ref(1).png,5,E11,ref(1),teste,preto,,,real,E11_preto_ref(1).jpg,ok,,isolado
+teste/5/iso_E11_preto_ref(2).png,5,E11,ref(2),teste,preto,,,real,E11_preto_ref(2).jpg,ok,,isolado
+teste/5/iso_E11_preto_ref(3).png,5,E11,ref(3),teste,preto,,,real,E11_preto_ref(3).jpg,ok,,isolado
+teste/5/iso_E11_preto_ref(4).png,5,E11,ref(4),teste,preto,,,real,E11_preto_ref(4).jpg,ok,1 fragmento(s) fundido(s),isolado
+teste/5/iso_E11_preto_ref(5).png,5,E11,ref(5),teste,preto,,,real,E11_preto_ref(5).jpg,ok,,isolado
+teste/5/iso_E11_preto_ref.png,5,E11,ref,teste,preto,,,real,E11_preto_ref.jpg,ok,35 fragmento(s) fundido(s),isolado
+teste/6/iso_E11_preto_ref(1).png,6,E11,ref(1),teste,preto,,,real,E11_preto_ref(1).jpg,ok,,isolado
+teste/6/iso_E11_preto_ref(2).png,6,E11,ref(2),teste,preto,,,real,E11_preto_ref(2).jpg,ok,,isolado
+teste/6/iso_E11_preto_ref(3).png,6,E11,ref(3),teste,preto,,,real,E11_preto_ref(3).jpg,ok,,isolado
+teste/6/iso_E11_preto_ref(4).png,6,E11,ref(4),teste,preto,,,real,E11_preto_ref(4).jpg,ok,outro objeto grande na foto,isolado
+teste/6/iso_E11_preto_ref(5).png,6,E11,ref(5),teste,preto,,,real,E11_preto_ref(5).jpg,ok,,isolado
+teste/6/iso_E11_preto_ref.png,6,E11,ref,teste,preto,,,real,E11_preto_ref.jpg,ok,1 fragmento(s) fundido(s),isolado
+teste/7/iso_E11_preto_ref(1).png,7,E11,ref(1),teste,preto,,,real,E11_preto_ref(1).jpg,ok,,isolado
+teste/7/iso_E11_preto_ref(2).png,7,E11,ref(2),teste,preto,,,real,E11_preto_ref(2).jpg,ok,,isolado
+teste/7/iso_E11_preto_ref(3).png,7,E11,ref(3),teste,preto,,,real,E11_preto_ref(3).jpg,ok,outro objeto grande na foto,isolado
+teste/7/iso_E11_preto_ref(4).png,7,E11,ref(4),teste,preto,,,real,E11_preto_ref(4).jpg,ok,,isolado
+teste/7/iso_E11_preto_ref(5).png,7,E11,ref(5),teste,preto,,,real,E11_preto_ref(5).jpg,ok,,isolado
+teste/7/iso_E11_preto_ref.png,7,E11,ref,teste,preto,,,real,E11_preto_ref.jpg,ok,1 fragmento(s) fundido(s),isolado
+teste/8/iso_E11_preto_ref(1).png,8,E11,ref(1),teste,preto,,,real,E11_preto_ref(1).jpg,ok,,isolado
+teste/8/iso_E11_preto_ref(2).png,8,E11,ref(2),teste,preto,,,real,E11_preto_ref(2).jpg,ok,,isolado
+teste/8/iso_E11_preto_ref(3).png,8,E11,ref(3),teste,preto,,,real,E11_preto_ref(3).jpg,ok,outro objeto grande na foto,isolado
+teste/8/iso_E11_preto_ref(4).png,8,E11,ref(4),teste,preto,,,real,E11_preto_ref(4).jpg,ok,,isolado
+teste/8/iso_E11_preto_ref(5).png,8,E11,ref(5),teste,preto,,,real,E11_preto_ref(5).jpg,ok,,isolado
+teste/8/iso_E11_preto_ref.png,8,E11,ref,teste,preto,,,real,E11_preto_ref.jpg,ok,,isolado
+teste/9/iso_E11_preto_ref(1).png,9,E11,ref(1),teste,preto,,,real,E11_preto_ref(1).jpg,ok,1 fragmento(s) fundido(s); outro objeto grande na foto,isolado
+teste/9/iso_E11_preto_ref(2).png,9,E11,ref(2),teste,preto,,,real,E11_preto_ref(2).jpg,ok,1 fragmento(s) fundido(s); outro objeto grande na foto,isolado
+teste/9/iso_E11_preto_ref(3).png,9,E11,ref(3),teste,preto,,,real,E11_preto_ref(3).jpg,ok,outro objeto grande na foto,isolado
+teste/9/iso_E11_preto_ref(4).png,9,E11,ref(4),teste,preto,,,real,E11_preto_ref(4).jpg,ok,,isolado
+teste/9/iso_E11_preto_ref(5).png,9,E11,ref(5),teste,preto,,,real,E11_preto_ref(5).jpg,ok,,isolado
+teste/9/iso_E11_preto_ref.png,9,E11,ref,teste,preto,,,real,E11_preto_ref.jpg,ok,,isolado
