@@ -392,7 +392,7 @@ def figura_etapas(foto, saida_png="figura_etapas.png", metodo=None, linhas_esper
     print("Figura salva em", saida_png)
 
 
-def comparar_binarizacao(foto, saida_png="comparacao_binarizacao.png"):
+def comparar_binarizacao(foto, saida_png="comparacao_binarizacao_iluminacao.png"):
     """Otsu x adaptativa na mesma cena (exigido na secao 4.4, item 2)."""
     _, _, condicao, tipo = interpretar_nome(Path(foto))
     img, (x0, y0, x1, y1) = preparar(ler_imagem(foto), roi_da(condicao, tipo))
