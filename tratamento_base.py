@@ -155,7 +155,7 @@ def mostrar_exemplos(x, y, n=8, n_versoes=5):
     plt.savefig("exemplos_augmentation.png", dpi=150)
     plt.show()
 
-# mostrar_exemplos(x_train, y_train)   # descomente para visualizar
+# mostrar_exemplos(x_train, y_train)   # descomente para visualizar depoisss
 
 # ---------- 9. Gerador: aumenta a cada época, só no treino ----------
 Base = getattr(keras.utils, "PyDataset", None) or keras.utils.Sequence
