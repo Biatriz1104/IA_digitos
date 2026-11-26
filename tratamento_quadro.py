@@ -1,22 +1,4 @@
-"""
-tratamento_quadro.py - Tratamento da Base do Quadro (PP02)
 
-Entrada : numeros/{treino,validacao,teste}/Ex/Ex_<caneta>_<condicao>.jpg      (digitos)
-                                           /Ex_<caneta>_simbolo_<n>.jpg       (simbolos)
-Saida   : base_quadro_processada/
-              recortes/<conjunto>/<rotulo>/<nome>.png   (28x28, estilo MNIST)
-              debug/<conjunto>/<foto>.jpg               (caixas e contagens para conferir)
-              base_quadro.csv
-
-Uso:
-    python tratamento_quadro.py --raiz numeros                      # treino + validacao
-    python tratamento_quadro.py --raiz numeros --conjuntos teste    # so no final
-    python tratamento_quadro.py --raiz numeros --figura numeros/treino/E1/E1_preto_ref.jpg
-    python tratamento_quadro.py --raiz numeros --comparar numeros/treino/E1/E1_preto_ref.jpg
-
-IMPORTANTE: ajuste os parametros olhando TREINO e VALIDACAO. O teste (E5, E6)
-so deve ser processado depois que os parametros estiverem congelados.
-"""
 import argparse
 import csv
 import shutil

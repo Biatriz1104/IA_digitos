@@ -1,23 +1,4 @@
-"""
-tratamento_isolado.py - Base do Quadro, fotos com UM digito por foto (PP02)
 
-Entrada : fotos_numeros/{treino,validacao,teste}/{0..9}/E9_preto_ref.jpg   (rotulo = nome da pasta)
-Saida   : base_quadro_processada/   (a MESMA do tratamento_quadro.py)
-              recortes/<conjunto>/<rotulo>/iso_<foto>.png   (28x28, estilo MNIST)
-              debug/<conjunto>/iso/<rotulo>/<foto>.jpg      (original com caixas | binarizada)
-              base_quadro.csv                               (coluna formato = isolado)
-
-Uso:
-    python tratamento_isolado.py --raiz fotos_numeros                      # treino + validacao
-    python tratamento_isolado.py --raiz fotos_numeros --conjuntos teste    # so no final
-
-Reaproveita do tratamento_quadro.py: escala da foto, canal vermelho, binarizacao, morfologia,
-componentes conexos e normalizacao MNIST. Assim as duas bases passam pelo MESMO pipeline.
-
-O que muda em relacao a versao anterior: em vez de ficar com UM componente, o script escolhe um
-nucleo (maior area, favorecendo o centro) e ABSORVE os fragmentos vizinhos do mesmo digito.
-Pedacos pequenos longe do nucleo, riscos e componentes que tocam a borda ficam de fora.
-"""
 import argparse
 from pathlib import Path
 

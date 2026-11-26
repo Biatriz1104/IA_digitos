@@ -1,26 +1,4 @@
-"""
-modelos.py - Treinamento e experimentos E1 e E2 (PP02)
 
-Etapas (rode uma por vez, na ordem):
-    python modelos.py --etapa mnist      # treina MLP, LeNet-5 e CNN no MNIST (treino 55k, validacao 5k)
-    python modelos.py --etapa finetune   # ajuste fino com a Base do Quadro (treino/validacao por escritor)
-    python modelos.py --etapa avaliar    # E1, deslocamento e E2  (USA OS TESTES: so rode no final)
-    python modelos.py --etapa tudo       # as tres, em sequencia
-
-Antes da etapa "avaliar", processe os escritores de teste do Quadro:
-    python tratamento_quadro.py --raiz numeros --conjuntos teste
-    python tratamento_isolado.py --raiz fotos_numeros --conjuntos teste
-
-Saidas:
-    pesos/       <modelo>_mnist.keras|.weights.h5   e   <modelo>_quadro.keras|.weights.h5
-    resultados/  tabelas (.csv), curvas, matrizes de confusao e exemplos de erros (.png)
-
-Regras respeitadas:
-    * teste do MNIST usado uma unica vez (etapa avaliar, com os pesos treinados so no MNIST);
-    * esquecimento do MNIST apos o ajuste fino e medido na VALIDACAO do MNIST, nao no teste;
-    * data augmentation so no treino (MNIST e Quadro); validacao e teste sem augmentation;
-    * hiperparametros do ajuste fino escolhidos pelos escritores de validacao do Quadro.
-"""
 import argparse
 import json
 import time
@@ -42,7 +20,7 @@ from tratamento_quadro import carregar_recortes
 PESOS = Path("pesos")
 RES = Path("resultados")
 
-# ---------- hiperparametros ----------
+# ---------- hiperparametros -----
 EPOCAS_MNIST = 20
 LR_MNIST = 1e-3
 BATCH_MNIST = 128
