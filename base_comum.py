@@ -1,4 +1,12 @@
 
+"""
+base_comum.py - utilidades compartilhadas por tratamento_quadro.py (sequencial)
+e tratamento_isolado.py (um digito por foto).
+
+As duas bases escrevem na MESMA pasta (base_quadro_processada/) e no MESMO CSV.
+Cada script so limpa e regrava o que e dele, identificado pela coluna `formato`
+("sequencial" ou "isolado") e pelo prefixo "iso_" nos nomes dos recortes.
+"""
 import shutil
 from pathlib import Path
 

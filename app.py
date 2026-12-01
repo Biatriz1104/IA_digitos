@@ -1,4 +1,20 @@
+"""
+app.py - Etapa 10: aplicacao integrada (camera ou video gravado, o MESMO codigo para os dois).
 
+Fluxo: captura -> percepcao (percepcao.py) -> CNN em lote unico -> rastreamento/fusao/Chow (decisao.py)
+       -> tela (caixas, rotulo, confianca, leitura por linha, FPS).
+
+Uso:
+    python app.py                                   # webcam 0
+    python app.py --fonte 1                         # outra camera
+    python app.py --fonte videos/teste1.mp4         # video gravado (experimentos reproduziveis)
+    python app.py --fonte videos/teste1.mp4 --saida resultados/teste1_anotado.mp4 --log resultados/teste1_log.csv
+
+Teclas:  q/ESC sai | d modo debug (binarizada + recortes 28x28) | m troca o metodo de fusao
+         + / - muda o limiar de rejeicao | r escolhe a ROI de novo (so ao vivo)
+
+Ao sair imprime a tabela de latencia por etapa e o FPS (E3) e salva resultados/E3_latencia.csv.
+"""
 import argparse
 import csv
 import json

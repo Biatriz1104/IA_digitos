@@ -1,4 +1,16 @@
+"""
+calibrar_limiar.py - confere o limiar de rejeicao de Chow na VALIDACAO da Base do Quadro.
 
+Pontuacao da Tabela 3: digito certo +1 | digito rejeitado 0 | digito errado -1
+                       simbolo intruso rejeitado +1 | simbolo lido como digito -1
+O limiar teorico de Chow (so com os custos de digito) e 0.5. Como a softmax e superconfiante
+(e os simbolos nao sao digitos), o limiar que maximiza a pontuacao costuma ser maior: aqui voce
+mede isso nos dados. Usa SO a validacao; o teste nao e tocado.
+
+Uso:  python calibrar_limiar.py [--modelo pesos/CustomCNN_quadro.keras]
+Obs.: este script avalia quadros isolados (sem fusao). Com a fusao bayesiana a confianca sobe,
+      entao confira tambem nos videos de validacao pelo --log do app.py.
+"""
 import argparse
 from pathlib import Path
 
