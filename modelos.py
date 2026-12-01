@@ -1,26 +1,4 @@
-"""
-modelos.py - Treinamento e experimentos E1 e E2 (PP02)
 
-Etapas (rode uma por vez, na ordem):
-    python modelos.py --etapa mnist      # treina MLP, LeNet-5 e CNN no MNIST (treino 55k, validacao 5k)
-    python modelos.py --etapa finetune   # ajuste fino com a Base do Quadro (treino/validacao por escritor)
-    python modelos.py --etapa avaliar    # E1, deslocamento e E2  (USA OS TESTES: so rode no final)
-    python modelos.py --etapa tudo       # as tres, em sequencia
-
-Antes da etapa "avaliar", processe os escritores de teste do Quadro:
-    python tratamento_quadro.py --raiz numeros --conjuntos teste
-    python tratamento_isolado.py --raiz fotos_numeros --conjuntos teste
-
-Saidas:
-    pesos/       <modelo>_mnist.keras|.weights.h5   e   <modelo>_quadro.keras|.weights.h5
-    resultados/  tabelas (.csv), curvas, matrizes de confusao e exemplos de erros (.png)
-
-Regras respeitadas:
-    * teste do MNIST usado uma unica vez (etapa avaliar, com os pesos treinados so no MNIST);
-    * esquecimento do MNIST apos o ajuste fino e medido na VALIDACAO do MNIST, nao no teste;
-    * data augmentation so no treino (MNIST e Quadro); validacao e teste sem augmentation;
-    * hiperparametros do ajuste fino escolhidos pelos escritores de validacao do Quadro.
-"""
 import argparse
 import json
 import time
@@ -53,9 +31,6 @@ LRS_FT = [3e-4, 1e-4, 3e-5]     # busca feita com a validacao do Quadro
 REPETICOES_FT = 8               # a base do Quadro e pequena: repete as passadas por "epoca" (cada uma com augmentation nova)
 
 
-# ============================================================
-# MODELOS
-# ============================================================
 def criar_mlp():
     return keras.Sequential([
         keras.Input(shape=(784,)),
@@ -67,8 +42,6 @@ def criar_mlp():
 
 
 def criar_lenet5():
-    # Simplificacoes declaradas: tanh e subamostragem por media (AveragePooling) como no original,
-    # conexao completa S2-C3 e softmax no lugar das unidades RBF. ~61.7 mil parametros.
     return keras.Sequential([
         keras.Input(shape=(32, 32, 1)),
         layers.Conv2D(6, (5, 5), activation="tanh"),      # C1
@@ -109,9 +82,7 @@ CONFIG = {
 }
 
 
-# ============================================================
-# UTILIDADES
-# ============================================================
+
 def compilar(modelo, lr):
     modelo.compile(optimizer=keras.optimizers.Adam(learning_rate=lr),
                    loss="sparse_categorical_crossentropy", metrics=["accuracy"])
@@ -166,9 +137,6 @@ def resumo_quadro(nome_conjunto, y, df):
     print(f"    por condicao: {df.condicao.value_counts().to_dict()} | por formato: {df.formato.value_counts().to_dict()}")
 
 
-# ============================================================
-# ETAPA 1 - TREINO E VALIDACAO NO MNIST
-# ============================================================
 def etapa_mnist():
     historicos = {}
     for nome, (criar, fmt) in CONFIG.items():
@@ -194,12 +162,9 @@ def etapa_mnist():
     print("(o teste do MNIST NAO foi tocado nesta etapa)")
 
 
-# ============================================================
-# ETAPA 2 - AJUSTE FINO COM A BASE DO QUADRO
-# ============================================================
+
+
 class GeradorQuadro(GeradorAumentado):
-    """Mesmo gerador do MNIST (augmentation nova a cada passada, so no treino), mas com
-    `repeticoes` passadas por epoca, porque a base do Quadro e pequena."""
 
     def __init__(self, *args, repeticoes=1, **kwargs):
         super().__init__(*args, **kwargs)
@@ -265,9 +230,8 @@ def etapa_finetune():
     print("(os escritores de teste NAO foram tocados nesta etapa)")
 
 
-# ============================================================
-# ETAPA 3 - AVALIACAO FINAL (E1, deslocamento, E2)
-# ============================================================
+
+
 def medir_tempo(modelo, x, n=100):
     """Tempo medio (ms) de uma chamada de inferencia com o lote x."""
     for _ in range(10):
@@ -333,7 +297,7 @@ def plotar_erros(x, y, preds, arquivo, n=12):
 def etapa_avaliar():
     RES.mkdir(exist_ok=True)
 
-    # ---------------- E1: MNIST (teste usado UMA vez, pesos so-MNIST) ----------------
+
     print("\n===== E1: MNIST =====")
     linhas_e1, shift_h, shift_d = [], {}, {}
     for nome, (criar, fmt) in CONFIG.items():
@@ -387,7 +351,7 @@ def etapa_avaliar():
     plt.savefig(RES / "deslocamento.png", dpi=150)
     plt.close(fig)
 
-    # ---------------- E2: Base do Quadro (escritores de teste) ----------------
+
     print("\n===== E2: Base do Quadro (teste) =====")
     try:
         xq, yq, dfq = carregar_recortes(conjuntos=("teste",))
@@ -423,7 +387,6 @@ def etapa_avaliar():
     print("Lembrete: nao use estes resultados para continuar ajustando os modelos.")
 
 
-# ============================================================
 def main():
     ap = argparse.ArgumentParser(description="Treino e experimentos E1/E2 (PP02)")
     ap.add_argument("--etapa", required=True, choices=["mnist", "finetune", "avaliar", "tudo"])

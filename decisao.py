@@ -1,22 +1,4 @@
-"""
-decisao.py - Etapa 9: tomada de decisao sob incerteza.
 
- 1. probabilidades: a CNN termina em softmax -> P(c | x_t) de cada recorte;
- 2. rastreamento entre quadros por IoU das caixas;
- 3. fusao das ultimas k observacoes de cada rastro: media, voto majoritario e Bayes ingenuo;
- 4. regra de Chow: anuncia c* se P(c* | .) >= 1 - lambda_r/lambda_e; senao, "?".
-
-Limiar a partir da Tabela 3 (certo +1, rejeitar 0, errado -1). Como custo, somando 1 a tudo:
-certo = 0, rejeitar = lambda_r = 1, errado = lambda_e = 2  ->  limiar = 1 - 1/2 = 0.5.
-Esse e o limiar TEORICO: a softmax e superconfiante, entao o limiar pratico deve ser conferido
-na validacao (calibrar_limiar.py).
-
-Fusao bayesiana (observacoes condicionalmente independentes dada a classe):
-    P(c | x_1:k)  ∝  P(c)^(1-k) * prod_t P(c | x_t)
-com classes equiprovaveis vira o produto das posteriores (soma dos logs, para nao dar underflow).
-Quadros consecutivos sao quase identicos, entao a independencia e falsa e a fusao fica
-superconfiante: o produto de k copias quase iguais "eleva" a confianca a k.
-"""
 from collections import deque
 
 import numpy as np
@@ -37,7 +19,6 @@ def fundir_media(probs):
 
 
 def fundir_voto(probs):
-    """Distribuicao dos votos (argmax de cada quadro): a 'confianca' e a fracao de votos do vencedor."""
     votos = np.bincount(probs.argmax(axis=1), minlength=probs.shape[1]).astype(float)
     return votos / votos.sum()
 
@@ -59,7 +40,6 @@ def fundir(probs, metodo):
 
 
 def decidir(posterior, limiar):
-    """Regra de Chow. Devolve (classe ou None, confianca)."""
     c = int(np.argmax(posterior))
     conf = float(posterior[c])
     return (c if conf >= limiar else None), conf
@@ -77,8 +57,6 @@ def iou(a, b):
 
 
 def afinidade(a, b):
-    """IoU, ou (se uma caixa contem a outra) um valor derivado da contencao: o digito sendo escrito
-    cresce, e o IoU do 1o traco com o digito completo e baixo mesmo sendo o mesmo digito."""
     ax1, ay1, bx1, by1 = a[0] + a[2], a[1] + a[3], b[0] + b[2], b[1] + b[3]
     iw = min(ax1, bx1) - max(a[0], b[0])
     ih = min(ay1, by1) - max(a[1], b[1])
@@ -128,7 +106,6 @@ class Rastreador:
         self.trilhas, self._prox = [], 0
 
     def atualizar(self, caixas, probs):
-        """Associa deteccoes do quadro atual aos rastros (guloso por IoU), cria e encerra rastros."""
         pares = []
         for i, t in enumerate(self.trilhas):
             for j, c in enumerate(caixas):
@@ -154,6 +131,4 @@ class Rastreador:
         return self.trilhas
 
     def visiveis(self, perdidos_exibir=2):
-        """Rastros com caixa ESTAVEL por >= `confirmar` quadros seguidos e ainda presentes: nao mostra
-        digito sendo escrito nem fantasma."""
         return [t for t in self.trilhas if t.n_est >= self.confirmar and t.perdidos <= perdidos_exibir]

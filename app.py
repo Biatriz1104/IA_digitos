@@ -1,20 +1,3 @@
-"""
-app.py - Etapa 10: aplicacao integrada (camera ou video gravado, o MESMO codigo para os dois).
-
-Fluxo: captura -> percepcao (percepcao.py) -> CNN em lote unico -> rastreamento/fusao/Chow (decisao.py)
-       -> tela (caixas, rotulo, confianca, leitura por linha, FPS).
-
-Uso:
-    python app.py                                   # webcam 0
-    python app.py --fonte 1                         # outra camera
-    python app.py --fonte videos/teste1.mp4         # video gravado (experimentos reproduziveis)
-    python app.py --fonte videos/teste1.mp4 --saida resultados/teste1_anotado.mp4 --log resultados/teste1_log.csv
-
-Teclas:  q/ESC sai | d modo debug (binarizada + recortes 28x28) | m troca o metodo de fusao
-         + / - muda o limiar de rejeicao | r escolhe a ROI de novo (so ao vivo)
-
-Ao sair imprime a tabela de latencia por etapa e o FPS (E3) e salva resultados/E3_latencia.csv.
-"""
 import argparse
 import csv
 import json
@@ -37,9 +20,7 @@ VERDE, LARANJA, AZUL, BRANCO = (0, 200, 0), (0, 140, 255), (255, 120, 0), (255, 
 FONTE = cv2.FONT_HERSHEY_SIMPLEX
 
 
-# ============================================================
-# Reconhecimento: CNN com inferencia compilada (tf.function), lote unico por quadro
-# ============================================================
+
 class Reconhecedor:
     def __init__(self, caminho):
         self.modelo = keras.models.load_model(caminho)
@@ -58,9 +39,7 @@ class Reconhecedor:
         return self._inferir(tf.constant(x)).numpy()
 
 
-# ============================================================
-# Captura e ROI
-# ============================================================
+
 def abrir_captura(fonte, largura):
     if isinstance(fonte, int):
         cap = cv2.VideoCapture(fonte, cv2.CAP_DSHOW) if os.name == "nt" else cv2.VideoCapture(fonte)
@@ -97,9 +76,7 @@ def definir_roi(args, frame):
     return roi
 
 
-# ============================================================
-# Exibicao
-# ============================================================
+
 def texto_linhas(leituras):
     """leituras: [(trilha, classe|None, conf)] -> ['L1: 0 1 ? 3', ...] agrupando pelas caixas dos rastros."""
     itens = [{"x": t.caixa[0], "y": t.caixa[1], "w": t.caixa[2], "h": t.caixa[3],
@@ -142,9 +119,7 @@ def janela_debug(res, dets, probs):
     return np.vstack([pad(b), pad(mosaico)])
 
 
-# ============================================================
-# E3: latencia por etapa
-# ============================================================
+
 ETAPAS = ["captura", "preproc", "segmentacao", "normalizacao", "reconhecimento", "decisao", "exibicao", "total"]
 
 
@@ -169,7 +144,7 @@ def relatorio_e3(tempos, n_quadros, tempo_parede, descartar=5):
     print("Salvo em resultados/E3_latencia.csv (o 'total' inclui espera da camera, se ao vivo)")
 
 
-# ============================================================
+
 def main():
     ap = argparse.ArgumentParser(description="Reconhecimento de digitos no quadro em tempo real (PP02)")
     ap.add_argument("--fonte", default="0", help="indice da camera ou caminho de um video")

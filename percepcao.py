@@ -1,15 +1,4 @@
-"""
-percepcao.py - Etapa 8: do quadro inteiro (frame da camera) aos recortes 28x28.
 
-Sequencia (item 8 do pipeline):
-  1 captura (feita no app)  2 cinza  3 suavizacao  4 binarizacao (Otsu/adaptativa)  5 inversao
-  6 morfologia  7 componentes conexos  8 filtros  9 separar/rejeitar encostados
-  10 agrupar por linha  11 recortar  12 normalizar 28x28 (estilo MNIST)
-
-As funcoes de baixo nivel sao as MESMAS usadas para gerar a Base do Quadro
-(tratamento_quadro.py), para que os recortes ao vivo tenham a mesma distribuicao dos recortes
-com que os modelos foram ajustados.
-"""
 import time
 
 import cv2
@@ -19,14 +8,13 @@ from tratamento_quadro import (ESCALA_MAX, FRAG_AREA_MIN_REL, LARGURA_MAX, METOD
                                agrupar_linhas, binarizar, canal_cinza, extrair_componentes,
                                filtrar, normalizar_mnist)
 
-# ---------------- parametros do modo ao vivo (ajuste olhando o modo debug) ----------------
-MAX_CANDIDATOS = 80       # no maximo isso de componentes entram na juncao de fragmentos (velocidade)
-MAX_COMPONENTES = 45      # mais que isso (3x10 + intruso + folga) = quadro invalido (reflexo, professor): ignora
-ALTURA_MAX_ROI = 0.40     # digito mais alto que 40% da ROI nao e digito (braco, sombra, borda)
-MIN_CONTRASTE = 40        # contraste minimo traco x fundo (0-255): descarta resquicios de escrita apagada
-RAZAO_ENCOSTADOS = 1.25   # largura/altura acima disso: suspeita de dois digitos encostados
-VALE_MAX = 0.35           # vale da projecao vertical <= 35% do pico: ponto de corte valido
-PARTE_MIN = 0.15          # cada parte separada precisa ter >= 15% da area total
+MAX_CANDIDATOS = 80       
+MAX_COMPONENTES = 45      
+ALTURA_MAX_ROI = 0.40     
+MIN_CONTRASTE = 40      
+RAZAO_ENCOSTADOS = 1.25  
+VALE_MAX = 0.35          
+PARTE_MIN = 0.15          
 
 
 def _fundir_c(a, b):
@@ -38,28 +26,25 @@ def _fundir_c(a, b):
 
 
 def _deve_unir(a, b, H):
-    """a e b sao pedacos do MESMO digito? Independe do tamanho do digito na ROI.
-    (1) um dentro do outro; (2) empilhados e quase colados (traco de cima do 5, ponto, barra do 7);
-    (3) lado a lado praticamente encostados."""
     ax1, ay1, bx1, by1 = a["x"] + a["w"], a["y"] + a["h"], b["x"] + b["w"], b["y"] + b["h"]
-    ox = min(ax1, bx1) - max(a["x"], b["x"])            # >0: sobrepoem na horizontal; <0: folga
-    oy = min(ay1, by1) - max(a["y"], b["y"])            # >0: sobrepoem na vertical; <0: folga
+    ox = min(ax1, bx1) - max(a["x"], b["x"])       
+    oy = min(ay1, by1) - max(a["y"], b["y"])            
     hmax, hmin = max(a["h"], b["h"]), min(a["h"], b["h"])
     wmin = min(a["w"], b["w"])
     ux = max(ax1, bx1) - min(a["x"], b["x"])
     uy = max(ay1, by1) - min(a["y"], b["y"])
-    if uy > ALTURA_MAX_ROI * H or ux > 1.3 * uy:        # a uniao tem que parecer UM digito
+    if uy > ALTURA_MAX_ROI * H or ux > 1.3 * uy:       
         return False
     if ox > 0 and oy > 0 and ox * oy >= 0.8 * min(a["w"] * a["h"], b["w"] * b["h"]):
-        return True                                      # (1) contido
+        return True                                     
     if min(a["area"], b["area"]) < 0.02 * max(a["area"], b["area"]):
-        return False                                     # poeira nao se junta a digito
+        return False                                    
     if ox >= 0.3 * wmin and oy <= 0.5 * hmin and -oy <= 0.2 * hmax and uy <= 1.9 * hmax:
         return True                                      # (2) empilhados
     if ox >= 0.5 * wmin and oy <= 0.5 * hmin and -oy <= 0.08 * hmax and uy <= 2.3 * hmax:
-        return True                                      # (2b) duas metades coladas e alinhadas
+        return True                                     
     if -ox <= 0.05 * hmax and oy >= 0.5 * hmin:
-        return True                                      # (3) lado a lado, colados
+        return True                                   
     return False
 
 
@@ -81,7 +66,6 @@ def _juntar(comps, H):
 
 
 def _contraste(cinza, mascara, x, y):
-    """Fundo (mediana ao redor) menos traco (media): resquicios apagados tem contraste baixo."""
     h, w = mascara.shape
     p = max(3, int(0.15 * h))
     y0, x0 = max(0, y - p), max(0, x - p)
@@ -97,7 +81,6 @@ def _contraste(cinza, mascara, x, y):
 
 
 def _separar(mascara):
-    """Digitos encostados: corta no vale da projecao vertical. Devolve [(dx, dy, parte), ...] ou None (rejeitar)."""
     h, w = mascara.shape
     proj = (mascara > 0).sum(axis=0).astype(float)
     ini, fim = int(0.3 * w), int(0.7 * w)
@@ -105,7 +88,7 @@ def _separar(mascara):
         return None
     corte = ini + int(np.argmin(proj[ini:fim]))
     if proj[corte] > VALE_MAX * proj.max():
-        return None                                   # sem vale claro: rejeita
+        return None                                  
     partes, areas = [], []
     for a, b in ((0, corte), (corte, w)):
         sub = mascara[:, a:b]
@@ -123,12 +106,12 @@ def _separar(mascara):
 class Percepcao:
     def __init__(self, roi=ROI_PADRAO, metodo=METODO, largura_proc=LARGURA_MAX, min_contraste=MIN_CONTRASTE,
                  fechamento=0, dilatar=0):
-        self.roi = roi                      # fracoes (x0, y0, x1, y1) do frame
-        self.metodo = metodo                # "adaptativa" ou "otsu"
-        self.largura_proc = largura_proc    # largura da ROI para processar (menor = mais rapido)
+        self.roi = roi                     
+        self.metodo = metodo               
+        self.largura_proc = largura_proc    
         self.min_contraste = min_contraste
-        self.fechamento = fechamento        # kernel do fechamento (0 = automatico, ~0.55% da largura, minimo 5)
-        self.dilatar = dilatar              # iteracoes de dilatacao 3x3 (engrossa traco muito fino)
+        self.fechamento = fechamento        
+        self.dilatar = dilatar              
 
     def _morfologia(self, b):
         k = self.fechamento or max(5, int(round(b.shape[1] * 0.0055)) | 1)
@@ -141,7 +124,6 @@ class Percepcao:
 
     def processar(self, frame):
         t = {}
-        # -------- preprocessamento: ROI, cinza, suavizacao, binarizacao, inversao, morfologia --------
         t0 = time.perf_counter()
         H0, W0 = frame.shape[:2]
         rx0, ry0 = int(self.roi[0] * W0), int(self.roi[1] * H0)
@@ -151,11 +133,10 @@ class Percepcao:
         if abs(esc - 1.0) > 1e-3:
             rec = cv2.resize(rec, None, fx=esc, fy=esc,
                              interpolation=cv2.INTER_AREA if esc < 1.0 else cv2.INTER_CUBIC)
-        cinza = canal_cinza(rec)                                  # canal vermelho (azul e preto ficam escuros)
-        binaria = self._morfologia(binarizar(cinza, self.metodo))  # suaviza + binariza + inverte + morfologia
+        cinza = canal_cinza(rec)                              
+        binaria = self._morfologia(binarizar(cinza, self.metodo)) 
         t["preproc"] = (time.perf_counter() - t0) * 1000
 
-        # -------- segmentacao: componentes, juncao, filtros, encostados, linhas --------
         t0 = time.perf_counter()
         H, W = binaria.shape
         comps, rot = extrair_componentes(binaria)
@@ -166,24 +147,24 @@ class Percepcao:
         comps = [c for c in comps if c["h"] <= ALTURA_MAX_ROI * H]
 
         rejeitados, partes = 0, []
-        if len(comps) <= MAX_COMPONENTES:                         # senao: quadro invalido, nao detecta nada
+        if len(comps) <= MAX_COMPONENTES:                       
             for c in comps:
                 x, y, w, h = c["x"], c["y"], c["w"], c["h"]
                 mascara = np.isin(rot[y:y + h, x:x + w], c["ids"]).astype(np.uint8) * 255
                 if _contraste(cinza, mascara, x, y) < self.min_contraste:
-                    rejeitados += 1                               # resquicio de escrita
+                    rejeitados += 1                             
                     continue
                 if w / h > RAZAO_ENCOSTADOS:
                     sep = _separar(mascara)
                     if sep is None:
-                        rejeitados += 1                           # encostados sem vale: rejeita
+                        rejeitados += 1                          
                         continue
                     partes += [(x + dx, y + dy, m) for dx, dy, m in sep]
                 else:
                     partes.append((x, y, mascara))
 
         dets = []
-        for x, y, m in partes:                                    # coordenadas do FRAME original
+        for x, y, m in partes:                             
             h_, w_ = m.shape
             dets.append({"x": int(rx0 + x / esc), "y": int(ry0 + y / esc),
                          "w": max(1, int(round(w_ / esc))), "h": max(1, int(round(h_ / esc))), "_mask": m})

@@ -1,22 +1,4 @@
-"""
-tratamento_quadro.py - Tratamento da Base do Quadro (PP02)
 
-Entrada : numeros/{treino,validacao,teste}/Ex/Ex_<caneta>_<condicao>.jpg      (digitos)
-                                           /Ex_<caneta>_simbolo_<n>.jpg       (simbolos)
-Saida   : base_quadro_processada/
-              recortes/<conjunto>/<rotulo>/<nome>.png   (28x28, estilo MNIST)
-              debug/<conjunto>/<foto>.jpg               (caixas e contagens para conferir)
-              base_quadro.csv
-
-Uso:
-    python tratamento_quadro.py --raiz numeros                      # treino + validacao
-    python tratamento_quadro.py --raiz numeros --conjuntos teste    # so no final
-    python tratamento_quadro.py --raiz numeros --figura numeros/treino/E1/E1_preto_ref.jpg
-    python tratamento_quadro.py --raiz numeros --comparar numeros/treino/E1/E1_preto_ref.jpg
-
-IMPORTANTE: ajuste os parametros olhando TREINO e VALIDACAO. O teste (E5, E6)
-so deve ser processado depois que os parametros estiverem congelados.
-"""
 import argparse
 import csv
 import shutil
@@ -28,55 +10,52 @@ import numpy as np
 import pandas as pd
 from base_comum import limpar_saida, atualizar_csv, checar_escritores
 
-# =====================================================================
-# PARAMETROS (ajuste olhando as imagens de debug de treino e validacao)
-# =====================================================================
+
+
 EXTENSOES = {".jpg", ".jpeg", ".png"}
-LARGURA_MAX = 1280                  # fotos maiores sao reduzidas (velocidade)
+LARGURA_MAX = 1280                  
 DIGITOS_POR_LINHA = 10
 LINHAS_POR_ESCRITOR = {"E5": 2, "E6": 2}
 LINHAS_PADRAO = 3
 
-# Regiao de interesse (fracoes da imagem): x0, y0, x1, y1.
-# O corte em y1 evita a reguinha de metal e a sujeira do rodape do quadro.
-ROI_PADRAO = (0.08, 0.20, 0.82, 0.62)          # ref, iluminacao, angulo30: so a area da escrita
+
+
+ROI_PADRAO = (0.08, 0.20, 0.82, 0.62)         
 ROI_POR_CONDICAO = {
-    "distancia": (0.25, 0.25, 0.75, 0.60),      # a 3 m a escrita fica pequena, no meio da cena
+    "distancia": (0.25, 0.25, 0.75, 0.60),     
 }
-ROI_SIMBOLO = (0.0, 0.0, 1.0, 0.72)             # simbolos: so exclui a regua e a sujeira do rodape
-ESCALA_MAX = 1.5                                # limite de ampliacao da foto
+ROI_SIMBOLO = (0.0, 0.0, 1.0, 0.72)            
+ESCALA_MAX = 1.5                               
 
-METODO = "adaptativa"               # "adaptativa" ou "otsu"
-BLOCO_REL = 1 / 20                  # tamanho do bloco da adaptativa (fracao da largura)
-C_ADAPT = 12                        # constante subtraida na adaptativa
-K_ABERTURA = 1                      # kernel da abertura (1 = desligada; com 2 o traco fino some)
-K_FECHAMENTO = 5                    # kernel do fechamento (fecha falhas do traco)
+METODO = "adaptativa"               
+BLOCO_REL = 1 / 20                  
+C_ADAPT = 12                        
+K_ABERTURA = 1                      
+K_FECHAMENTO = 5                 
 
-FRAG_AREA_MIN_REL = 0.00002         # abaixo disso e ruido (nem tenta juntar)
-AREA_MIN_REL = 0.00008              # area minima do componente final
-ALTURA_MIN_REL = 0.008              # altura minima (fracao da LARGURA da ROI, ~10 px com ROI de 1280)
-RAZAO_MAX = 2.0                     # largura/altura maximas (so digitos)
-ALTURA_REL_MIN = 0.5                # altura minima relativa a mediana dos digitos da foto
-FRAG_GAP_MAX = 0.25                 # fragmento: folga vertical maxima (fracao da altura do digito)
-FRAG_OVERLAP_MIN = 0.3              # fragmento: sobreposicao horizontal minima (fracao da largura)
-EXTRA_MAX = 3                       # reparo por contagem: ate quantos componentes a mais tolerar
-ESPACAMENTO_MAX = 2.2               # aviso se um intervalo entre digitos for > 2.2x o intervalo mediano
-ALTURA_REL_MAX = 2.5                # altura maxima relativa a mediana (corta borda do quadro)
+FRAG_AREA_MIN_REL = 0.00002       
+AREA_MIN_REL = 0.00008             
+ALTURA_MIN_REL = 0.008             
+RAZAO_MAX = 2.0                
+ALTURA_REL_MIN = 0.5                
+FRAG_GAP_MAX = 0.25                 
+FRAG_OVERLAP_MIN = 0.3           
+EXTRA_MAX = 3                      
+ESPACAMENTO_MAX = 2.2             
+ALTURA_REL_MAX = 2.5             
 
 ALIAS_CONDICAO = {
-    "ilunimacao": "iluminacao",     # erro de digitacao nos nomes
+    "ilunimacao": "iluminacao",    
     "iluminação": "iluminacao",
     "distância": "distancia",
 }
 FONTE = cv2.FONT_HERSHEY_SIMPLEX
 
 
-# =====================================================================
-# Entrada e saida de imagens (seguro para caminhos com acento no Windows)
-# =====================================================================
+
 def ler_imagem(caminho):
     dados = np.fromfile(str(caminho), dtype=np.uint8)
-    return cv2.imdecode(dados, cv2.IMREAD_COLOR)     # respeita a orientacao EXIF
+    return cv2.imdecode(dados, cv2.IMREAD_COLOR)     
 
 
 def salvar_imagem(caminho, img):
@@ -101,9 +80,7 @@ def interpretar_nome(foto):
     return escritor, caneta, ALIAS_CONDICAO.get(condicao, condicao), "digitos"
 
 
-# =====================================================================
-# Percepcao: cinza -> suavizacao -> binarizacao -> morfologia
-# =====================================================================
+
 def roi_da(condicao, tipo):
     if tipo == "simbolo":
         return ROI_SIMBOLO
@@ -111,8 +88,6 @@ def roi_da(condicao, tipo):
 
 
 def preparar(img, roi_frac):
-    """Escala a foto para que a ROI tenha ~LARGURA_MAX px de largura e devolve a ROI em pixels.
-    Assim os digitos pequenos (3 m) nao ficam minusculos e fotos enormes nao ficam lentas."""
     esc = min(LARGURA_MAX / (img.shape[1] * (roi_frac[2] - roi_frac[0])), ESCALA_MAX)
     if abs(esc - 1.0) > 1e-3:
         inter = cv2.INTER_AREA if esc < 1.0 else cv2.INTER_CUBIC
@@ -123,14 +98,10 @@ def preparar(img, roi_frac):
 
 
 def canal_cinza(img):
-    """Imagem em tons de cinza a partir do canal VERMELHO (BGR -> indice 2).
-    O traco azul tem R baixo (fica escuro como o preto) e o quadro branco continua claro;
-    cvtColor padrao deixaria o azul claro demais."""
     return np.ascontiguousarray(img[:, :, 2])
 
 
 def binarizar(cinza, metodo=METODO):
-    """Traco escuro sobre fundo claro -> traco BRANCO sobre fundo preto (ja invertido)."""
     suave = cv2.GaussianBlur(cinza, (5, 5), 0)
     if metodo == "otsu":
         _, b = cv2.threshold(suave, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
@@ -147,9 +118,6 @@ def morfologia(binaria):
     return cv2.morphologyEx(b, cv2.MORPH_CLOSE, kf)
 
 
-# =====================================================================
-# Segmentacao: componentes conexos, juncao de fragmentos, filtros, linhas
-# =====================================================================
 def extrair_componentes(binaria):
     n, rot, stats, _ = cv2.connectedComponentsWithStats(binaria, connectivity=8)
     comps = []
@@ -160,7 +128,6 @@ def extrair_componentes(binaria):
 
 
 def _fragmento_de(a, b, H):
-    """b (menor) e fragmento de a? Ex.: o tracinho de cima de um 5 desconectado do corpo."""
     if a["h"] > 0.2 * H or a["w"] > 2.0 * a["h"]:
         return False                          # moldura, borda ou rede de manchas nunca "adota" fragmentos
     ov = min(a["x"] + a["w"], b["x"] + b["w"]) - max(a["x"], b["x"])
@@ -196,7 +163,6 @@ def juntar_fragmentos(comps, H):
 
 
 def filtrar(comps, H, W, digitos=True):
-    """Descarta ruido, componentes que tocam a borda da ROI e formas implausiveis."""
     saida = []
     for c in comps:
         if c["area"] < AREA_MIN_REL * H * W or c["h"] < ALTURA_MIN_REL * W:
@@ -217,9 +183,6 @@ def filtrar(comps, H, W, digitos=True):
 
 
 def agrupar_linhas(comps, k=None):
-    """Agrupa em linhas pelo centro vertical; cada linha ordenada da esquerda para a direita.
-    Se o numero de linhas (k) e conhecido, corta nas k-1 maiores lacunas verticais:
-    isso tolera linhas inclinadas e digitos de alturas diferentes."""
     if not comps:
         return []
     if k and k > 1 and len(comps) >= k:
@@ -245,7 +208,6 @@ def agrupar_linhas(comps, k=None):
 
 
 def unir_simbolo(comps):
-    """Foto com UM simbolo: une os componentes relevantes (=, !, ? tem varias partes)."""
     if not comps:
         return None
     amax = max(c["area"] for c in comps)
@@ -268,10 +230,6 @@ def componentes_da_binaria(binaria, tipo):
 
 
 def reparar_linha(linha, n=DIGITOS_POR_LINHA):
-    """SO PARA ROTULAR A BASE (a ordem 0..9 e conhecida). Se a linha tem de 1 a EXTRA_MAX
-    componentes a mais que n, trata o menor deles: funde com o vizinho que ele sobrepoe
-    horizontalmente (fragmento de digito, ex.: barra do 7) ou descarta (sujeira).
-    O pipeline ao vivo (etapa 8) nao conhece a contagem e NAO usa esta funcao."""
     linha = sorted(linha, key=lambda c: c["x"])
     acoes = []
     if not (n < len(linha) <= n + EXTRA_MAX):
@@ -292,7 +250,6 @@ def reparar_linha(linha, n=DIGITOS_POR_LINHA):
 
 
 def espacamento_irregular(linha):
-    """Intervalo muito maior que o tipico entre centros sugere digito perdido (e outro sobrando)."""
     cx = np.array([c["x"] + c["w"] / 2 for c in linha])
     d = np.diff(cx)
     return len(d) >= 3 and d.max() > ESPACAMENTO_MAX * np.median(d)
@@ -306,11 +263,7 @@ def segmentar(img_bgr, tipo, metodo=METODO, condicao="ref"):
     return {"img": img, "roi": (x0, y0, x1, y1), "binaria": binaria, "rot": rot, "comps": comps}
 
 
-# =====================================================================
-# Normalizacao no estilo MNIST
-# =====================================================================
 def normalizar_mnist(mascara):
-    """Maior lado = 20 px (preservando a proporcao), campo 28x28, centro de massa no centro."""
     h, w = mascara.shape
     esc = 20.0 / max(h, w)
     nw, nh = max(1, round(w * esc)), max(1, round(h * esc))
@@ -332,9 +285,7 @@ def recortar(info, c):
     return normalizar_mnist(mascara)
 
 
-# =====================================================================
-# Depuracao visual
-# =====================================================================
+
 def desenhar_debug(info, linhas=None, simbolo=None):
     dbg = info["img"].copy()
     x0, y0, x1, y1 = info["roi"]
@@ -354,7 +305,6 @@ def desenhar_debug(info, linhas=None, simbolo=None):
 
 
 def salvar_debug(saida, conjunto, foto, info, linhas=None, simbolo=None):
-    """Salva a imagem com caixas (reduzida) e a binarizada da ROI, para diagnostico."""
     dbg = desenhar_debug(info, linhas, simbolo)
     if dbg.shape[1] > 1400:
         e = 1400 / dbg.shape[1]
@@ -364,7 +314,6 @@ def salvar_debug(saida, conjunto, foto, info, linhas=None, simbolo=None):
 
 
 def figura_etapas(foto, saida_png="figura_etapas.png", metodo=None, linhas_esperadas=3):
-    """Figura do relatorio (4.4, item 5): original, binarizada, componentes e recortes 28x28."""
     _, _, condicao, _ = interpretar_nome(Path(foto))
     info = segmentar(ler_imagem(foto), "digitos", metodo or METODO, condicao)
     linhas = agrupar_linhas(info["comps"], linhas_esperadas)
@@ -393,7 +342,6 @@ def figura_etapas(foto, saida_png="figura_etapas.png", metodo=None, linhas_esper
 
 
 def comparar_binarizacao(foto, saida_png="comparacao_binarizacao_iluminacao.png"):
-    """Otsu x adaptativa na mesma cena (exigido na secao 4.4, item 2)."""
     _, _, condicao, tipo = interpretar_nome(Path(foto))
     img, (x0, y0, x1, y1) = preparar(ler_imagem(foto), roi_da(condicao, tipo))
     cinza = canal_cinza(img)[y0:y1, x0:x1]
@@ -409,9 +357,6 @@ def comparar_binarizacao(foto, saida_png="comparacao_binarizacao_iluminacao.png"
     print("Comparacao salva em", saida_png)
 
 
-# =====================================================================
-# Processamento da base
-# =====================================================================
 def registro(base, arquivo="", rotulo="", linha="", posicao="", status="ok", obs=""):
     return {"arquivo": arquivo, "rotulo": rotulo, "escritor": base["escritor"],
             "condicao": base["condicao"], "conjunto": base["conjunto"], "caneta": base["caneta"],
@@ -490,9 +435,6 @@ def processar_conjunto(conjunto, raiz, saida, metodo):
     return registros
 
 
-# =====================================================================
-# Carregar recortes para as proximas etapas (GAN, ajuste fino, avaliacao)
-# =====================================================================
 def carregar_recortes(saida="base_quadro_processada", conjuntos=("treino",),
                       origens=("real",), incluir_simbolos=False,formatos=None):
     """Retorna x (N,28,28) float32 em [0,1], y (N,) e o DataFrame correspondente."""
@@ -510,9 +452,6 @@ def carregar_recortes(saida="base_quadro_processada", conjuntos=("treino",),
     return x, y, df
 
 
-# =====================================================================
-# Linha de comando
-# =====================================================================
 def main():
     ap = argparse.ArgumentParser(description="Tratamento da Base do Quadro")
     ap.add_argument("--raiz", default="numeros")

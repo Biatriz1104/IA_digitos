@@ -1,6 +1,4 @@
-"""Gera conferencia.png: uma linha por classe (0-9) com ate 30 recortes de cada.
-Cada linha deve conter SOMENTE aquele digito. Se aparecer outro digito, sujeira ou recorte
-partido, abra o debug da foto de origem (coluna foto_original do CSV)."""
+
 import sys
 from pathlib import Path
 import cv2

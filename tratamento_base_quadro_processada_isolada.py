@@ -1,23 +1,4 @@
-"""
-tratamento_isolado.py - Base do Quadro, fotos com UM digito por foto (PP02)
 
-Entrada : fotos_numeros/{treino,validacao,teste}/{0..9}/E9_preto_ref.jpg   (rotulo = nome da pasta)
-Saida   : base_quadro_processada/   (a MESMA do tratamento_quadro.py)
-              recortes/<conjunto>/<rotulo>/iso_<foto>.png   (28x28, estilo MNIST)
-              debug/<conjunto>/iso/<rotulo>/<foto>.jpg      (original com caixas | binarizada)
-              base_quadro.csv                               (coluna formato = isolado)
-
-Uso:
-    python tratamento_isolado.py --raiz fotos_numeros                      # treino + validacao
-    python tratamento_isolado.py --raiz fotos_numeros --conjuntos teste    # so no final
-
-Reaproveita do tratamento_quadro.py: escala da foto, canal vermelho, binarizacao, morfologia,
-componentes conexos e normalizacao MNIST. Assim as duas bases passam pelo MESMO pipeline.
-
-O que muda em relacao a versao anterior: em vez de ficar com UM componente, o script escolhe um
-nucleo (maior area, favorecendo o centro) e ABSORVE os fragmentos vizinhos do mesmo digito.
-Pedacos pequenos longe do nucleo, riscos e componentes que tocam a borda ficam de fora.
-"""
 import argparse
 from pathlib import Path
 
@@ -30,18 +11,17 @@ from tratamento_quadro import (EXTENSOES, FRAG_AREA_MIN_REL, METODO, _fundir, bi
                                extrair_componentes, ler_imagem, morfologia, normalizar_mnist,
                                preparar, registro, salvar_imagem)
 
-# =====================================================================
-# PARAMETROS (ajuste olhando as imagens de debug de treino e validacao)
-# =====================================================================
-ROI_ISOLADA = (0.03, 0.03, 0.97, 0.97)  # so tira a moldura da foto; rodape/quina sao tratados pelos filtros
-GAP_REL = 0.20                          # fragmento e absorvido se a folga ate o grupo for <= 20% do maior lado do grupo
-FRAG_REL_MIN = 0.02                     # ...e se tiver pelo menos 2% da area do nucleo (ignora sujeira)
-PESO_CENTRO = 0.5                       # 0 = so a area decide o nucleo; 1 = centro pesa muito
-OUTRO_GRANDE_REL = 0.5                  # aviso se sobrar outro objeto com >= 50% da area do digito
+
+
+ROI_ISOLADA = (0.03, 0.03, 0.97, 0.97) 
+GAP_REL = 0.20                          
+FRAG_REL_MIN = 0.02                 
+PESO_CENTRO = 0.5                     
+OUTRO_GRANDE_REL = 0.5                  
 
 
 def interpretar_nome_isolado(foto):
-    """E9_preto_ref.jpg -> ('E9','preto','ref'). Contador no fim (E9_preto_ref_2) e ignorado."""
+
     partes = foto.stem.lower().split("_")
     while len(partes) > 3 and partes[-1].isdigit():
         partes.pop()
@@ -51,15 +31,13 @@ def interpretar_nome_isolado(foto):
     return escritor, caneta, condicao
 
 
-# =====================================================================
-# Segmentacao de UM digito
-# =====================================================================
+
 def _toca_borda(c, H, W, m=2):
     return c["x"] <= m or c["y"] <= m or c["x"] + c["w"] >= W - m or c["y"] + c["h"] >= H - m
 
 
 def _folga(a, b):
-    """Distancia (em pixels) entre as caixas de a e b; 0 se elas se tocam ou se sobrepoem."""
+
     dx = max(0, max(a["x"], b["x"]) - min(a["x"] + a["w"], b["x"] + b["w"]))
     dy = max(0, max(a["y"], b["y"]) - min(a["y"] + a["h"], b["y"] + b["h"]))
     return max(dx, dy)
@@ -77,7 +55,7 @@ def segmentar_isolado(img_bgr, metodo=METODO):
 
 
 def escolher_digito(comps, H, W):
-    """Devolve (grupo, restantes, obs). grupo = nucleo + fragmentos absorvidos (ou None)."""
+
     if not comps:
         return None, [], ""
     livres = [c for c in comps if not _toca_borda(c, H, W)]    # rodape, quina e riscos de borda
@@ -92,7 +70,7 @@ def escolher_digito(comps, H, W):
     grupo = nucleo
     restantes = [c for c in comps if c is not nucleo]
     n_frag, mudou = 0, True
-    while mudou:                                   # o grupo cresce, entao a folga permitida tambem
+    while mudou:                                   
         mudou = False
         lado = max(grupo["w"], grupo["h"])
         for c in restantes:
@@ -120,9 +98,7 @@ def recortar_grupo(info, g):
     return normalizar_mnist(mascara)
 
 
-# =====================================================================
-# Depuracao visual: esquerda = foto com caixas, direita = binarizada
-# =====================================================================
+
 def desenhar_debug(info, grupo, restantes):
     x0, y0, x1, y1 = info["roi"]
     dbg = info["img"].copy()
@@ -142,9 +118,6 @@ def desenhar_debug(info, grupo, restantes):
     return juntas
 
 
-# =====================================================================
-# Processamento
-# =====================================================================
 def tratar_foto(foto, conjunto, rotulo, saida, metodo):
     escritor, caneta, condicao = interpretar_nome_isolado(foto)
     base = {"escritor": escritor, "caneta": caneta, "condicao": condicao,
@@ -175,7 +148,7 @@ def processar_conjunto(conjunto, raiz, saida, metodo):
     if not pasta.exists():
         print(f"Pasta nao encontrada: {pasta}")
         return []
-    limpar_saida(saida, conjunto, "isolado")           # nunca mexe nos recortes sequenciais
+    limpar_saida(saida, conjunto, "isolado")         
     registros = []
     for pasta_classe in sorted(pasta.iterdir()):
         if not (pasta_classe.is_dir() and pasta_classe.name.isdigit() and 0 <= int(pasta_classe.name) <= 9):
